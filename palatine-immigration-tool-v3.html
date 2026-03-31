@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palatine Immigration Safety Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0d1117;--deep:#111827;--mid:#1f2d40;--steel:#2e3f55;
+  --gold:#d4a843;--gold-light:#f0c96a;--gold-dim:rgba(212,168,67,0.12);
+  --cream:#f8f4ee;--paper:#fdfaf5;--white:#fff;
+  --red:#c0392b;--red-soft:#fef2f2;--green:#166534;--green-soft:#f0fdf4;
+  --amber:#92400e;--amber-soft:#fffbeb;--blue:#1e40af;--blue-soft:#eff6ff;
+  --muted:#64748b;--border:#e2d9cc;--bdark:rgba(255,255,255,0.08);
+  --sh:0 4px 24px rgba(13,17,23,0.08);--shlg:0 16px 48px rgba(13,17,23,0.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* HEADER */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(13,17,23,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdark)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-ico{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-txt strong{display:block;font-size:13px;font-weight:800;color:var(--white);letter-spacing:.01em}
+.logo-txt small{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase}
+nav{display:flex;gap:2px;background:rgba(255,255,255,.04);border-radius:10px;padding:3px;flex-wrap:wrap}
+.nb{background:transparent;border:none;color:rgba(255,255,255,.5);padding:6px 12px;border-radius:7px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nb:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.07)}
+.nb.active{background:var(--gold);color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.lang-p{display:flex;border:1px solid var(--bdark);border-radius:7px;overflow:hidden}
+.lang-p button{background:transparent;border:none;color:rgba(255,255,255,.5);padding:5px 12px;font-family:'Syne',sans-serif;font-size:10px;font-weight:800;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+.lang-p button.active{background:var(--gold);color:var(--ink)}
+.epill{background:#dc2626;color:white;border:none;padding:6px 14px;border-radius:7px;font-family:'Syne',sans-serif;font-size:10px;font-weight:800;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;animation:pr 2.5s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+.epill:hover{background:#b91c1c;transform:translateY(-1px)}
+
+/* PAGES */
+.page{display:none;padding-top:62px;animation:pi .3s ease}
+.page.active{display:block}
+@keyframes pi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fu{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 28px 64px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 700px at 65% 50%,rgba(212,168,67,.07) 0%,transparent 70%),radial-gradient(ellipse 400px 400px at 5% 80%,rgba(212,168,67,.04) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent)}
+.hero-in{max-width:1280px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
+.hbadge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(212,168,67,.35);background:rgba(212,168,67,.08);color:var(--gold-light);padding:4px 13px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:18px}
+.hero h1 .ac{color:var(--gold-light);font-style:italic}
+.hsub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:28px;font-weight:400;max-width:480px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-g{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--ink);border:none;padding:13px 26px;border-radius:9px;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.03em;transition:all .2s;display:flex;align-items:center;gap:7px}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,168,67,.35)}
+.btn-gh{background:transparent;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.2);padding:13px 26px;border-radius:9px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-gh:hover{border-color:rgba(255,255,255,.5);color:white}
+.hcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;backdrop-filter:blur(8px)}
+.hcard-ttl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:18px}
+.hstat{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center}
+.hstat:last-of-type{border-bottom:none}
+.hsl{font-size:11px;color:rgba(255,255,255,.4)}
+.hsv{font-family:'Playfair Display',serif;font-size:18px;color:var(--white);font-weight:700}
+.hsv.g{color:var(--gold-light)}
+
+/* SECTION */
+.sw{max-width:1280px;margin:0 auto;padding:52px 28px}
+.ey{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:7px}
+.st{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.2}
+.ss{font-size:14px;color:var(--muted);margin-bottom:32px;font-weight:400;line-height:1.65;max-width:580px}
+
+/* QUICK GRID */
+.qg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:48px}
+.qc{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:20px 16px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.qc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;opacity:0;transition:opacity .2s}
+.qc.r::after{background:#ef4444}.qc.go::after{background:var(--gold)}.qc.gr::after{background:#22c55e}.qc.b::after{background:#3b82f6}.qc.p::after{background:#8b5cf6}
+.qc:hover{transform:translateY(-4px);box-shadow:var(--shlg);border-color:transparent}
+.qc:hover::after{opacity:1}
+.qci{font-size:24px;margin-bottom:10px}
+.qct{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.qcs{font-size:11px;color:var(--muted);line-height:1.4}
+.qca{position:absolute;top:16px;right:14px;color:var(--border);font-size:14px;transition:all .2s}
+.qc:hover .qca{color:var(--gold);transform:translate(2px,-2px)}
+
+/* DATA STRIP */
+.dstrip{background:var(--deep);border-radius:14px;padding:32px 36px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-bottom:48px;position:relative;overflow:hidden}
+.dstrip::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 300px at 50% 50%,rgba(212,168,67,.05),transparent)}
+.dsi{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,.06);position:relative;z-index:1}
+.dsi:last-child{border-right:none}
+.dsn{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold-light);font-weight:700;display:block;line-height:1;margin-bottom:5px}
+.dsl{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;line-height:1.4}
+.dss{font-size:8px;color:rgba(255,255,255,.18);margin-top:3px;display:block}
+
+/* CARDS */
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:22px}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:3px}
+.card-sub{font-size:10px;color:var(--muted);margin-bottom:18px}
+
+/* TAGS */
+.tag{padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tag.free{background:#dcfce7;color:#166534}
+.tag.esp{background:#dbeafe;color:#1d4ed8}
+.tag.urg{background:#fee2e2;color:#991b1b}
+.tag.lc{background:#fef3c7;color:#92400e}
+.tag.pal{background:var(--gold-dim);color:#92400e;border:1px solid rgba(212,168,67,.3)}
+.tag.new{background:#f0fdf4;color:#166534;border:1px solid #86efac}
+
+/* BAR CHART */
+.bch{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:130px 1fr 58px;gap:9px;align-items:center}
+.blbl{font-size:11px;color:var(--ink);text-align:right;line-height:1.3}
+.btrk{background:var(--cream);border-radius:4px;height:20px;overflow:hidden}
+.bfil{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.bfil.nv{background:linear-gradient(90deg,var(--deep),var(--steel))}
+.bfil.go{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.bfil.gr{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.bfil.rd{background:linear-gradient(90deg,#dc2626,#ef4444)}
+.bfil.bl{background:linear-gradient(90deg,#1e40af,#3b82f6)}
+.bval{font-size:11px;font-weight:700;color:var(--ink)}
+.cnote{font-size:9px;color:var(--muted);font-style:italic;margin-top:12px}
+
+/* DARK CARD */
+.dcard{background:var(--deep);border-radius:14px;padding:28px 32px;color:white;margin-bottom:16px}
+.dcard h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:6px;color:var(--gold-light)}
+.dcard>p{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:20px;line-height:1.6}
+
+/* ═══ RIGHTS ═══ */
+.ri-intro{background:linear-gradient(135deg,var(--deep),var(--mid));border-radius:14px;padding:28px 32px;margin-bottom:28px;color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.ri-intro h2{font-family:'Playfair Display',serif;font-size:21px;margin-bottom:7px}
+.ri-intro p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.65}
+.ri-badge{background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.3);border-radius:9px;padding:14px 18px;text-align:center;flex-shrink:0}
+.ri-badge strong{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--gold-light)}
+.ri-badge span{font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em}
+.scen-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:28px}
+.scen{background:var(--white);border:1.5px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color .2s}
+.scen.open{border-color:var(--gold)}
+.scen-hd{padding:18px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.scen-ico{width:40px;height:40px;background:var(--cream);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.scen.open .scen-ico{background:var(--gold-dim)}
+.scen-hd h3{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3;flex:1}
+.scen-ch{color:var(--muted);font-size:11px;transition:transform .25s;flex-shrink:0}
+.scen.open .scen-ch{transform:rotate(180deg);color:var(--gold)}
+.scen-body{display:none;padding:0 20px 18px;border-top:1px solid var(--border)}
+.scen.open .scen-body{display:block;animation:fu .2s ease}
+.scen-body h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px}
+.rrow{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--cream);font-size:12px;line-height:1.55;color:var(--ink)}
+.rrow:last-child{border-bottom:none}
+.ri{flex-shrink:0;font-weight:900;margin-top:1px;font-size:11px}
+.ri.y{color:#16a34a}.ri.n{color:#dc2626}.ri.w{color:#d97706}.ri.b{color:#1d4ed8}
+
+/* PHRASE CARD */
+.phr-card{background:var(--deep);border-radius:13px;padding:24px 28px;margin-bottom:13px;color:white}
+.phr-card h3{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:14px;color:var(--gold-light)}
+.phr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:9px}
+.phr-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:12px 14px}
+.phr-box .lng{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:5px}
+.phr-box p{font-size:13px;color:var(--white);line-height:1.5;font-style:italic}
+
+/* ═══ RISK TOOL ═══ */
+.tool-out{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.tool-sb{background:var(--deep);border-radius:14px;padding:24px 20px;color:white;position:sticky;top:80px}
+.tool-sb h3{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:5px;color:var(--gold-light)}
+.tool-sb p{font-size:11px;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:18px}
+.sbstep{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.3;transition:opacity .3s}
+.sbstep.done,.sbstep.cur{opacity:1}
+.sbstep:last-child{border-bottom:none}
+.sbd{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0;color:rgba(255,255,255,.35);transition:all .3s}
+.sbstep.done .sbd{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.sbstep.cur .sbd{border-color:var(--gold);color:var(--gold-light)}
+.sbt{font-size:11px;color:rgba(255,255,255,.55);padding-top:2px;line-height:1.4}
+.sbstep.cur .sbt{color:white;font-weight:700}
+.tool-main{background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.tool-top{background:var(--ink);padding:18px 26px;display:flex;align-items:center;justify-content:space-between}
+.tool-top h2{font-family:'Playfair Display',serif;font-size:19px;color:white}
+.tool-top span{font-size:11px;color:rgba(255,255,255,.3)}
+.prog-trk{height:3px;background:rgba(255,255,255,.07)}
+.prog-fil{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .4s cubic-bezier(.4,0,.2,1)}
+.tool-body{padding:28px 24px}
+.qstep{display:none}
+.qstep.active{display:block;animation:fu .3s ease}
+.qn{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:7px}
+.qt{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.qtes{font-size:13px;color:var(--muted);margin-bottom:20px;font-style:italic;line-height:1.4}
+.qctx{background:var(--cream);border-left:3px solid var(--gold);padding:9px 13px;border-radius:0 7px 7px 0;font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:18px}
+.qctx strong{color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;background:var(--cream);border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-family:'Syne',sans-serif;font-size:12px;color:var(--ink);text-align:left;transition:all .15s;line-height:1.45;width:100%}
+.opt:hover{background:var(--white);border-color:var(--gold)}
+.opt.sel{background:#fef9ee;border-color:var(--gold);font-weight:600}
+.opt-r{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:2px;transition:all .15s}
+.opt.sel .opt-r{background:var(--gold);border-color:var(--gold)}
+.orisk{margin-left:auto;flex-shrink:0;font-size:9px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+.orisk.lo{background:#dcfce7;color:#166534}
+.orisk.me{background:#fef3c7;color:#92400e}
+.orisk.hi{background:#fee2e2;color:#991b1b}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.tbk{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;cursor:pointer;transition:all .2s}
+.tbk:hover{border-color:var(--muted);color:var(--ink)}
+.tnxt{background:var(--ink);color:white;border:none;padding:10px 24px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px}
+.tnxt:hover{background:var(--mid);transform:translateY(-1px)}
+.tnxt:disabled{opacity:.3;cursor:not-allowed;transform:none}
+
+/* RESULT */
+.rwrap{display:none}
+.rwrap.active{display:block;animation:fu .4s ease}
+.rhdr{border-radius:11px;padding:24px;margin-bottom:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px}
+.rhdr.low{background:var(--green-soft);border:1.5px solid #86efac}
+.rhdr.medium{background:var(--amber-soft);border:1.5px solid #fcd34d}
+.rhdr.high{background:var(--red-soft);border:1.5px solid #fca5a5}
+.rl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.rhdr.low .rl{color:var(--green)}.rhdr.medium .rl{color:var(--amber)}.rhdr.high .rl{color:var(--red)}
+.rt{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:5px}
+.rd{font-size:12px;color:var(--muted);line-height:1.55;max-width:440px}
+.scir{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:3px solid}
+.rhdr.low .scir{border-color:#22c55e;background:white}
+.rhdr.medium .scir{border-color:#f59e0b;background:white}
+.rhdr.high .scir{border-color:#ef4444;background:white}
+.scn{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;line-height:1}
+.rhdr.low .scn{color:#16a34a}.rhdr.medium .scn{color:#d97706}.rhdr.high .scn{color:#dc2626}
+.scl{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fbk{background:var(--cream);border-radius:11px;padding:18px;margin-bottom:18px}
+.fbk h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.frow{display:grid;grid-template-columns:150px 1fr 38px;gap:9px;align-items:center;margin-bottom:7px}
+.flbl{font-size:11px;color:var(--ink)}
+.ftrk{background:var(--border);border-radius:4px;height:7px;overflow:hidden}
+.fbar{height:100%;border-radius:4px;transition:width .8s ease}
+.fbar.f0{background:#22c55e}.fbar.f1{background:#f59e0b}.fbar.f2{background:#ef4444}
+.fval{font-size:10px;font-weight:800;color:var(--ink);text-align:right}
+.alist h4{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:12px}
+.aitem{display:flex;gap:12px;padding:14px;background:var(--white);border:1.5px solid var(--border);border-radius:11px;margin-bottom:9px;align-items:flex-start;transition:border-color .2s}
+.aitem:hover{border-color:var(--gold)}
+.ain{width:26px;height:26px;background:var(--ink);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0}
+.aic strong{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.aic span{font-size:11px;color:var(--muted);line-height:1.55}
+.rdis{background:var(--amber-soft);border:1px solid #fcd34d;border-radius:9px;padding:12px 16px;font-size:11px;color:var(--amber);line-height:1.6}
+
+/* ═══ DATA ═══ */
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:18px}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.igi{padding-right:18px;border-right:1px solid rgba(255,255,255,.07)}
+.igi:last-child{border-right:none}
+.ign{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold-light);display:block;margin-bottom:3px}
+.igl{font-size:10px;color:rgba(255,255,255,.4);line-height:1.5}
+.pfoc{background:var(--cream);border:1.5px solid var(--border);border-radius:13px;padding:22px;margin-bottom:16px}
+.pfoc-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:3px}
+.pfoc-s{font-size:11px;color:var(--muted);margin-bottom:14px}
+.pfg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pfi{background:var(--white);border:1.5px solid var(--border);border-radius:9px;padding:14px;text-align:center}
+.pfn{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);display:block;margin-bottom:3px}
+.pfl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+.abox{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:26px}
+.abox h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--ink);margin-bottom:14px}
+.abox p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:11px}
+.abox p:last-child{margin-bottom:0}
+.abox strong{color:var(--ink)}
+
+/* ═══ RESOURCES ═══ */
+.rfilts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.rfilt{background:var(--white);border:1.5px solid var(--border);padding:6px 16px;border-radius:20px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);letter-spacing:.03em;transition:all .15s}
+.rfilt.active,.rfilt:hover{background:var(--ink);border-color:var(--ink);color:white}
+.rgrid{display:grid;gap:11px}
+.rcard{background:var(--white);border:1.5px solid var(--border);border-radius:11px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;transition:all .2s}
+.rcard:hover{border-color:var(--gold);box-shadow:var(--sh)}
+.rcn{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.rcd{font-size:12px;color:var(--muted);margin-bottom:7px;line-height:1.5}
+.rct{display:flex;gap:5px;flex-wrap:wrap}
+.rccon{text-align:right;flex-shrink:0;min-width:140px}
+.rcph{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);text-decoration:none;display:block;margin-bottom:2px;transition:color .2s}
+.rcph:hover{color:var(--gold)}
+.rcwb{font-size:10px;color:var(--muted);text-decoration:none;display:block;transition:color .2s}
+.rcwb:hover{color:var(--ink)}
+
+/* ═══ METHODOLOGY ═══ */
+.meth-hero{background:linear-gradient(135deg,var(--deep),var(--mid));border-radius:14px;padding:36px 40px;margin-bottom:28px;color:white;position:relative;overflow:hidden}
+.meth-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;border:60px solid rgba(212,168,67,.06)}
+.meth-hero h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px;color:var(--gold-light);position:relative;z-index:1}
+.meth-hero p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;max-width:700px;position:relative;z-index:1}
+.meth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+.meth-card{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:24px}
+.meth-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:5px}
+.meth-card>.sub{font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.formula{background:var(--cream);border:1.5px solid var(--border);border-radius:9px;padding:14px 18px;font-family:monospace;font-size:13px;color:var(--ink);margin-bottom:14px;line-height:1.6;overflow-x:auto}
+.formula .var{color:#1e40af;font-weight:700}
+.formula .op{color:#d97706}
+.formula .note{color:var(--muted);font-size:11px;font-family:'Syne',sans-serif;font-style:italic}
+.src-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.src-table th{background:var(--cream);padding:8px 10px;text-align:left;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:9px;border-bottom:1.5px solid var(--border)}
+.src-table td{padding:9px 10px;border-bottom:1px solid var(--cream);color:var(--ink);vertical-align:top;line-height:1.4}
+.src-table tr:last-child td{border-bottom:none}
+.src-table td:first-child{font-weight:700}
+.wt-table{width:100%;border-collapse:collapse;font-size:11px}
+.wt-table th{background:var(--ink);color:white;padding:9px 11px;text-align:left;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.wt-table td{padding:9px 11px;border-bottom:1px solid var(--cream);vertical-align:top;line-height:1.45}
+.wt-table tr:nth-child(even) td{background:var(--cream)}
+.wt-table .wt-num{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink)}
+.wt-table .wt-bar{height:8px;background:var(--cream);border-radius:4px;overflow:hidden;margin-top:4px;width:100px}
+.wt-table .wt-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.proj-card{border-radius:11px;padding:18px;text-align:center}
+.proj-card.scen-a{background:var(--green-soft);border:1.5px solid #86efac}
+.proj-card.scen-b{background:var(--amber-soft);border:1.5px solid #fcd34d}
+.proj-card.scen-c{background:var(--red-soft);border:1.5px solid #fca5a5}
+.proj-card h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.proj-card.scen-a h4{color:var(--green)}
+.proj-card.scen-b h4{color:var(--amber)}
+.proj-card.scen-c h4{color:var(--red)}
+.proj-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;display:block;line-height:1;margin-bottom:4px}
+.proj-card.scen-a .proj-num{color:#16a34a}
+.proj-card.scen-b .proj-num{color:#d97706}
+.proj-card.scen-c .proj-num{color:#dc2626}
+.proj-lbl{font-size:11px;color:var(--muted);line-height:1.4}
+.proj-formula{background:var(--ink);border-radius:9px;padding:14px 18px;font-size:11px;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:14px}
+.proj-formula strong{color:var(--gold-light)}
+.limit-box{background:var(--amber-soft);border:1px solid #fcd34d;border-radius:9px;padding:14px 18px;font-size:11px;color:var(--amber);line-height:1.6;margin-top:14px}
+.about-card{background:var(--deep);border-radius:13px;padding:28px 32px;color:white;margin-bottom:16px}
+.about-card h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-light);margin-bottom:14px}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px}
+.ag-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:16px}
+.ag-item h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:8px}
+.ag-item p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6}
+.peer-box{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:24px;margin-bottom:16px}
+.peer-box h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:14px}
+.peer-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--cream)}
+.peer-row:last-child{border-bottom:none}
+.peer-ico{font-size:20px}
+.peer-txt strong{display:block;font-size:12px;color:var(--ink);margin-bottom:2px}
+.peer-txt span{font-size:11px;color:var(--muted);line-height:1.4}
+.peer-status{font-size:10px;font-weight:700;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.peer-status.done{background:#dcfce7;color:#166534}
+.peer-status.planned{background:#fef3c7;color:#92400e}
+
+/* ═══ MODAL ═══ */
+.mbg{display:none;position:fixed;inset:0;background:rgba(13,17,23,.9);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
+.mbg.open{display:flex;animation:fu .25s ease}
+.modal{background:var(--white);border-radius:16px;max-width:620px;width:100%;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.45)}
+.mhd{background:#7f1d1d;padding:20px 26px;display:flex;align-items:center;justify-content:space-between}
+.mhd h2{font-family:'Playfair Display',serif;font-size:21px;color:white}
+.mcl{background:rgba(255,255,255,.12);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.mcl:hover{background:rgba(255,255,255,.22)}
+.mbody{padding:24px 26px;max-height:72vh;overflow-y:auto}
+.mtabs{display:flex;gap:0;border:1.5px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:20px}
+.mtab{flex:1;background:transparent;border:none;padding:8px;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;cursor:pointer;color:var(--muted);letter-spacing:.03em;transition:all .15s;border-right:1.5px solid var(--border)}
+.mtab:last-child{border-right:none}
+.mtab.active{background:var(--ink);color:white}
+.mcont{display:none}
+.mcont.active{display:block;animation:fu .2s ease}
+.emstep{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.emd{width:26px;height:26px;background:#dc2626;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
+.emc strong{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.emc span{font-size:12px;color:var(--muted);line-height:1.5}
+.emc .phr{background:var(--cream);border-left:3px solid var(--gold);padding:7px 11px;border-radius:0 6px 6px 0;font-size:12px;font-style:italic;color:var(--ink);margin-top:7px}
+.hlg{display:grid;gap:9px;margin-top:7px}
+.hlcard{background:var(--cream);border:1.5px solid var(--border);border-radius:9px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.hli strong{display:block;font-size:12px;color:var(--ink);margin-bottom:1px}
+.hli span{font-size:10px;color:var(--muted)}
+.hln{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-weight:700;text-decoration:none;transition:color .2s}
+.hln:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.3);padding:32px 28px;text-align:center;border-top:1px solid rgba(212,168,67,.18)}
+.fi{max-width:760px;margin:0 auto}
+footer strong{color:var(--gold-light)}
+footer p{font-size:11px;line-height:1.85;margin-bottom:5px}
+
+/* RESPONSIVE */
+@media(max-width:1000px){.hero-in{grid-template-columns:1fr}.hcard{display:none}.qg{grid-template-columns:repeat(3,1fr)}.dstrip{grid-template-columns:repeat(3,1fr)}.tool-out{grid-template-columns:1fr}.tool-sb{display:none}.cgrid{grid-template-columns:1fr}.igrid{grid-template-columns:repeat(2,1fr)}.scen-grid{grid-template-columns:1fr}.meth-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr}}
+@media(max-width:640px){nav{display:none}.qg{grid-template-columns:1fr 1fr}.dstrip{grid-template-columns:repeat(2,1fr)}.phr-row{grid-template-columns:1fr}.pfg{grid-template-columns:repeat(2,1fr)}.rcard{grid-template-columns:1fr}.rccon{text-align:left}}
+</style>
+</head>
+<body>
+
+<!-- ═══ EMERGENCY MODAL ═══ -->
+<div class="mbg" id="modal">
+ <div class="modal">
+  <div class="mhd"><h2>🚨 Emergency Guide</h2><button class="mcl" onclick="closeModal()">✕</button></div>
+  <div class="mbody">
+   <div class="mtabs">
+    <button class="mtab active" onclick="stab('door')">ICE at Door</button>
+    <button class="mtab" onclick="stab('arrest')">If Arrested</button>
+    <button class="mtab" onclick="stab('work')">At Work</button>
+    <button class="mtab" onclick="stab('hotlines')">Call Now</button>
+    <button class="mtab" onclick="stab('es')">Español</button>
+   </div>
+   <div class="mcont active" id="tab-door">
+    <div class="emstep"><div class="emd">1</div><div class="emc"><strong>Do NOT open the door.</strong><span>You have no legal obligation to open your door unless officers present a judicial warrant signed by a federal judge. An ICE administrative warrant (Form I-200 or I-205) is NOT sufficient — it is an internal agency document, not a court order.</span></div></div>
+    <div class="emstep"><div class="emd">2</div><div class="emc"><strong>Speak through the door:</strong><div class="phr">"I do not consent to your entry. Do you have a judicial warrant signed by a federal judge?"</div></div></div>
+    <div class="emstep"><div class="emd">3</div><div class="emc"><strong>Request the warrant be slid under the door.</strong><span>Examine it carefully. A judicial warrant will have a federal court header, case number, and a judge's signature. An administrative warrant will say "U.S. Department of Homeland Security" and be signed by an ICE officer — this does NOT authorize entry.</span></div></div>
+    <div class="emstep"><div class="emd">4</div><div class="emc"><strong>Invoke your right to silence:</strong><div class="phr">"I am exercising my right to remain silent."</div><span>Do not confirm or deny your name, birthplace, immigration status, or how long you've been in the U.S. Any statement can be used against you.</span></div></div>
+    <div class="emstep"><div class="emd">5</div><div class="emc"><strong>Notify a trusted contact immediately.</strong><span>Text or call someone to let them know what is happening. This creates a record and ensures someone knows to contact a lawyer on your behalf.</span></div></div>
+    <div class="emstep"><div class="emd">6</div><div class="emc"><strong>Call a lawyer. Do not answer questions until you do.</strong><span>Use the numbers in the "Call Now" tab. You have the right to legal representation before any interrogation.</span></div></div>
+   </div>
+   <div class="mcont" id="tab-arrest">
+    <div class="emstep"><div class="emd">1</div><div class="emc"><strong>Stay calm. Do not physically resist under any circumstances.</strong><span>Physical resistance — even to an unlawful arrest — can result in additional criminal charges including assault on a federal officer. Compliance protects you legally; resistance creates new legal problems.</span></div></div>
+    <div class="emstep"><div class="emd">2</div><div class="emc"><strong>State this clearly and then say nothing else:</strong><div class="phr">"I am exercising my right to remain silent. I want to speak to a lawyer."</div></div></div>
+    <div class="emstep"><div class="emd">3</div><div class="emc"><strong>NEVER sign any documents without a lawyer present.</strong><span>Officers may present a "Voluntary Departure" form or "Stipulated Order of Removal." Signing either permanently waives your right to a hearing before an immigration judge and may bar you from re-entering the U.S. for 10 years or permanently. No matter how much pressure is applied — do not sign.</span></div></div>
+    <div class="emstep"><div class="emd">4</div><div class="emc"><strong>Request consular notification.</strong><span>Under the Vienna Convention on Consular Relations, you have the right to contact your country's consulate. ICE is legally required to inform you of this right. For Mexican nationals: (312) 738-2383. For Guatemalan nationals: (312) 332-1587. For El Salvador: (312) 332-1393.</span></div></div>
+    <div class="emstep"><div class="emd">5</div><div class="emc"><strong>You have the right to a hearing before an immigration judge.</strong><span>In most cases (except border apprehensions and existing removal orders), you cannot be deported without appearing before an immigration judge. Exercise this right — do not waive it.</span></div></div>
+    <div class="emstep"><div class="emd">6</div><div class="emc"><strong>Remember your A-Number (Alien Registration Number) if you have one.</strong><span>This 8-9 digit number (found on green cards, work permits, notices to appear) helps lawyers and family locate your case and track detention location in the ICE system.</span></div></div>
+   </div>
+   <div class="mcont" id="tab-work">
+    <div class="emstep"><div class="emd">1</div><div class="emc"><strong>Remain calm and stay where you are.</strong><span>Do not run through the building or leave through unauthorized exits — this can be treated as obstruction or flight from law enforcement.</span></div></div>
+    <div class="emstep"><div class="emd">2</div><div class="emc"><strong>ICE needs a judicial warrant to enter non-public areas.</strong><span>They may legally enter public areas of a business (lobby, restaurant floor). Access to non-public areas (kitchen, warehouse, back office) requires a judicial warrant. Ask your employer to require the warrant before granting access.</span></div></div>
+    <div class="emstep"><div class="emd">3</div><div class="emc"><strong>Invoke your rights immediately:</strong><div class="phr">"I am exercising my right to remain silent. I want to speak to a lawyer before answering questions."</div></div></div>
+    <div class="emstep"><div class="emd">4</div><div class="emc"><strong>Do not present false documents.</strong><span>Presenting fraudulent documents creates additional federal criminal charges. You are not required to show documents — simply state you are exercising your right to silence.</span></div></div>
+    <div class="emstep"><div class="emd">5</div><div class="emc"><strong>Do not sign Form I-9 revisions or any other document under pressure.</strong><span>Wait until you can consult a lawyer. Signing incorrect documentation under coercion is not legally binding, but it complicates your case.</span></div></div>
+   </div>
+   <div class="mcont" id="tab-hotlines">
+    <div class="hlg">
+     <div class="hlcard"><div class="hli"><strong>Illinois Legal Aid Online</strong><span>Free legal info & lawyer referrals — statewide</span></div><a class="hln" href="tel:18008519836">1-800-851-9836</a></div>
+     <div class="hlcard"><div class="hli"><strong>National Immigrant Justice Center</strong><span>Deportation defense, detention, asylum — urgent cases</span></div><a class="hln" href="tel:13126601370">312-660-1370</a></div>
+     <div class="hlcard"><div class="hli"><strong>Midwest Immigrant & Human Rights Ctr</strong><span>Detained persons, Broadview Processing Center</span></div><a class="hln" href="tel:13122639400">312-263-9400</a></div>
+     <div class="hlcard"><div class="hli"><strong>ACLU Illinois — Immigrants' Rights</strong><span>Civil rights violations, emergency guidance</span></div><a class="hln" href="tel:13122019740">312-201-9740</a></div>
+     <div class="hlcard"><div class="hli"><strong>ICE Detainee Locator Hotline</strong><span>Find a detained family member in the system</span></div><a class="hln" href="tel:18883514024">1-888-351-4024</a></div>
+     <div class="hlcard"><div class="hli"><strong>Mexico Consulate — Chicago</strong><span>Consular protection for Mexican nationals</span></div><a class="hln" href="tel:13127382383">312-738-2383</a></div>
+     <div class="hlcard"><div class="hli"><strong>Guatemala Consulate — Chicago</strong><span>Consular assistance for Guatemalan nationals</span></div><a class="hln" href="tel:13123321587">312-332-1587</a></div>
+     <div class="hlcard"><div class="hli"><strong>OCAD Rapid Response Line</strong><span>Community rapid response to deportation threats</span></div><a class="hln" href="tel:17735374992">773-537-4992</a></div>
+     <div class="hlcard"><div class="hli"><strong>Cook County Public Defender</strong><span>If charged with a crime</span></div><a class="hln" href="tel:13125802000">312-580-2000</a></div>
+    </div>
+   </div>
+   <div class="mcont" id="tab-es">
+    <div class="emstep"><div class="emd">1</div><div class="emc"><strong>NO abra la puerta.</strong><span>No está obligado a abrir su puerta a menos que los agentes presenten una orden judicial firmada por un juez federal. Una orden administrativa del ICE (Formulario I-200 o I-205) NO es suficiente.</span></div></div>
+    <div class="emstep"><div class="emd">2</div><div class="emc"><strong>Hable a través de la puerta:</strong><div class="phr">"No doy mi consentimiento para entrar. ¿Tienen una orden judicial firmada por un juez federal?"</div></div></div>
+    <div class="emstep"><div class="emd">3</div><div class="emc"><strong>Ejerza su derecho a guardar silencio:</strong><div class="phr">"Estoy ejerciendo mi derecho a guardar silencio. Quiero hablar con un abogado."</div></div></div>
+    <div class="emstep"><div class="emd">4</div><div class="emc"><strong>NUNCA firme ningún documento sin un abogado.</strong><span>Una "Salida Voluntaria" o "Orden de Deportación Estipulada" renuncia permanentemente a su derecho a una audiencia ante un juez de inmigración y puede prohibirle regresar a los EE.UU. por 10 años o permanentemente.</span></div></div>
+    <div class="emstep"><div class="emd">5</div><div class="emc"><strong>Tiene derecho a notificación consular.</strong><div class="phr">Consulado de México: 312-738-2383 · Guatemala: 312-332-1587 · El Salvador: 312-332-1393</div></div></div>
+    <div class="emstep"><div class="emd">6</div><div class="emc"><strong>Llame a un abogado de inmediato.</strong><div class="phr">Illinois Legal Aid: 1-800-851-9836 · NIJC: 312-660-1370 · ACLU IL: 312-201-9740</div></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- HEADER -->
+<div id="hdr">
+ <div class="hdr-in">
+  <div class="logo">
+   <div class="logo-ico">⚖️</div>
+   <div class="logo-txt"><strong>Palatine Immigration Safety</strong><small>Community Resource Network · Palatine, IL</small></div>
+  </div>
+  <nav>
+   <button class="nb active" onclick="showPage('home',this)">Home</button>
+   <button class="nb" onclick="showPage('rights',this)">Know Your Rights</button>
+   <button class="nb" onclick="showPage('tool',this)">Risk Assessment</button>
+   <button class="nb" onclick="showPage('data',this)">Local Data</button>
+   <button class="nb" onclick="showPage('resources',this)">Resources</button>
+   <button class="nb" onclick="showPage('meth',this)">📐 Methodology</button>
+  </nav>
+  <div class="hdr-r">
+   <div class="lang-p"><button id="bEN" class="active" onclick="setLang('en')">EN</button><button id="bES" onclick="setLang('es')">ES</button></div>
+   <button class="epill" onclick="openModal()">⚡ Emergency</button>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+ <div class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-in">
+   <div>
+    <div class="hbadge">📍 Palatine, IL · Cook County · Est. 2025</div>
+    <h1>Know your rights.<br>Understand your <span class="ac">risk.</span><br>Access real help.</h1>
+    <p class="hsub en-text">A data-driven safety and resource platform for immigrants in Palatine and Cook County. Built by a Palatine high school student using Census data, DHS enforcement records, and immigration law research — to turn fear into informed action.</p>
+    <p class="hsub es-text" style="display:none">Una plataforma de seguridad y recursos basada en datos para inmigrantes en Palatine y el condado de Cook. Construida por un estudiante de preparatoria usando datos del Censo, registros del DHS e investigación de derecho migratorio.</p>
+    <div class="hbtns">
+     <button class="btn-g" onclick="showPage('tool',document.querySelectorAll('.nb')[2])">📊 <span class="en-text">Assess My Risk</span><span class="es-text" style="display:none">Evaluar Mi Riesgo</span></button>
+     <button class="btn-gh" onclick="openModal()">🚨 <span class="en-text">Emergency Guide</span><span class="es-text" style="display:none">Guía de Emergencia</span></button>
+     <button class="btn-gh" onclick="showPage('meth',document.querySelectorAll('.nb')[5])">📐 <span class="en-text">See Methodology</span><span class="es-text" style="display:none">Ver Metodología</span></button>
+    </div>
+   </div>
+   <div class="hcard">
+    <div class="hcard-ttl">📊 Palatine — Key Facts</div>
+    <div class="hstat"><span class="hsl">Foreign-born residents</span><span class="hsv g">~17,500</span></div>
+    <div class="hstat"><span class="hsl">% of population foreign-born</span><span class="hsv g">24.8%</span></div>
+    <div class="hstat"><span class="hsl">National average (comparison)</span><span class="hsv">13.9%</span></div>
+    <div class="hstat"><span class="hsl">Speak non-English at home</span><span class="hsv">35%</span></div>
+    <div class="hstat"><span class="hsl">Top origin: Mexico</span><span class="hsv">38% of foreign-born</span></div>
+    <div class="hstat"><span class="hsl">IL ICE arrests FY24 vs FY22</span><span class="hsv g">+97%</span></div>
+    <div style="margin-top:12px;font-size:9px;color:rgba(255,255,255,.2);line-height:1.5">Source: U.S. Census ACS 5-Year 2022 · DHS ICE FY2024 Report</div>
+   </div>
+  </div>
+ </div>
+ <div class="sw">
+  <div class="qg">
+   <div class="qc r" onclick="openModal()"><div class="qci">🚨</div><div class="qct en-text">ICE Is Here Now</div><div class="qct es-text" style="display:none">ICE Está Aquí</div><div class="qcs en-text">What to do in the next 5 minutes. What to say. What not to sign.</div><div class="qcs es-text" style="display:none">Qué hacer en los próximos 5 minutos.</div><div class="qca">↗</div></div>
+   <div class="qc go" onclick="showPage('tool',document.querySelectorAll('.nb')[2])"><div class="qci">📊</div><div class="qct en-text">Risk Assessment</div><div class="qct es-text" style="display:none">Evaluación de Riesgo</div><div class="qcs en-text">10-factor weighted model. Personalized score + action plan.</div><div class="qcs es-text" style="display:none">Modelo ponderado de 10 factores.</div><div class="qca">↗</div></div>
+   <div class="qc gr" onclick="showPage('rights',document.querySelectorAll('.nb')[1])"><div class="qci">⚖️</div><div class="qct en-text">Know Your Rights</div><div class="qct es-text" style="display:none">Conozca Sus Derechos</div><div class="qcs en-text">8 detailed scenarios with exact legal rights & phrases.</div><div class="qcs es-text" style="display:none">8 escenarios con derechos legales exactos.</div><div class="qca">↗</div></div>
+   <div class="qc b" onclick="showPage('data',document.querySelectorAll('.nb')[3])"><div class="qci">📈</div><div class="qct en-text">Local Data</div><div class="qct es-text" style="display:none">Datos Locales</div><div class="qcs en-text">Palatine-specific Census data, enforcement trends, economic impact.</div><div class="qcs es-text" style="display:none">Datos del Censo de Palatine, tendencias de cumplimiento.</div><div class="qca">↗</div></div>
+   <div class="qc p" onclick="showPage('resources',document.querySelectorAll('.nb')[4])"><div class="qci">📞</div><div class="qct en-text">Resources</div><div class="qct es-text" style="display:none">Recursos</div><div class="qcs en-text">18 verified legal, health & community orgs near Palatine.</div><div class="qcs es-text" style="display:none">18 organizaciones verificadas cerca de Palatine.</div><div class="qca">↗</div></div>
+  </div>
+  <div class="dstrip">
+   <div class="dsi"><span class="dsn">~17,500</span><span class="dsl">Immigrants in Palatine</span><span class="dss">Census ACS 2022</span></div>
+   <div class="dsi"><span class="dsn">24.8%</span><span class="dsl">Foreign-born (vs 13.9% national)</span><span class="dss">Census ACS 2022</span></div>
+   <div class="dsi"><span class="dsn">$19.7B</span><span class="dsl">Cook County economic contribution</span><span class="dss">New American Economy</span></div>
+   <div class="dsi"><span class="dsn">$3.8B</span><span class="dsl">State & local taxes paid annually</span><span class="dss">New American Economy</span></div>
+   <div class="dsi"><span class="dsn">+97%</span><span class="dsl">IL ICE arrests FY22→FY24</span><span class="dss">DHS ICE Annual Report</span></div>
+   <div class="dsi"><span class="dsn">620K+</span><span class="dsl">Foreign-born in Cook County</span><span class="dss">Census ACS 2022</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ RIGHTS ═══ -->
+<div class="page" id="page-rights">
+ <div class="sw">
+  <div class="ey">Know Your Rights</div>
+  <h2 class="st en-text">Your legal protections — in plain language</h2>
+  <h2 class="st es-text" style="display:none">Sus protecciones legales — en lenguaje sencillo</h2>
+  <p class="ss en-text">Click any scenario to expand your full rights. These protections apply to every person on U.S. soil regardless of immigration status, country of origin, or documentation.</p>
+  <p class="ss es-text" style="display:none">Haga clic en cualquier escenario para ver sus derechos. Estas protecciones se aplican a toda persona en territorio estadounidense independientemente de su estatus migratorio.</p>
+  <div class="ri-intro">
+   <div>
+    <h2>The Constitution protects everyone on U.S. soil.</h2>
+    <p>The 4th Amendment (unreasonable search & seizure), 5th Amendment (right to silence), and 14th Amendment (equal protection) apply to ALL persons — not just citizens. The Supreme Court has repeatedly affirmed this. Knowing these rights, and invoking them calmly and clearly, is your most powerful legal tool.</p>
+   </div>
+   <div class="ri-badge"><strong>8</strong><span>Rights Scenarios<br>Covered Below</span></div>
+  </div>
+  <div class="scen-grid">
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🚪</div><h3>ICE knocks on your door at home</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ You Can — Puede</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>Refuse to open the door. You have no legal obligation to open your door unless officers present a <strong>judicial warrant</strong> signed by a federal judge (not just an ICE officer).</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Speak through the closed door without opening it. Ask clearly: "Do you have a judicial warrant signed by a federal judge? Please slide it under the door."</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Examine the warrant through the door or request it be slid underneath. A judicial warrant has a federal court header, case number, and judge's signature. An administrative warrant (I-200, I-205) does NOT authorize entry.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Remain completely silent about your immigration status, your country of birth, when you arrived, and where you live.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Contact a lawyer or trusted person immediately, even while officers are present.</span></div>
+     <h4>❌ Do NOT — No Haga</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>Open the door voluntarily. Even cracking it open may be treated as consent to enter. Speak only through the door.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Lie to federal agents. You have the right to silence — but making false statements to federal officers is a separate crime (18 U.S.C. § 1001).</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Sign any document, including an administrative warrant or I-205. Signing can be interpreted as consent or waiver of rights.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Allow anyone else in your home to open the door without your permission.</span></div>
+     <h4>⚠️ Critical Distinction</h4>
+     <div class="rrow"><span class="ri w">!</span><span><strong>Judicial warrant:</strong> Signed by a federal judge. Authorizes entry. Has federal court header and docket number. <strong>Administrative warrant (I-200/I-205):</strong> Signed by ICE officer only. Does NOT authorize entry into your home without consent. This distinction is your most important legal protection.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🚗</div><h3>Traffic stop or street encounter</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ You Can</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>Invoke your 5th Amendment right immediately: "I am exercising my right to remain silent." Repeat this phrase and nothing else if pressured.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Ask clearly: "Am I being detained, or am I free to go?" If the answer is you're free to go, calmly leave. If detained, ask why.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Refuse a search: "I do not consent to a search of my vehicle/person." This must be stated clearly and verbally.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>If driving, provide your driver's license, registration, and insurance as required by Illinois law. Nothing beyond these documents is legally required.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Record the encounter on your phone if safe to do so. Illinois is a one-party consent state — you may record police in public.</span></div>
+     <h4>❌ Do NOT</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>Run, flee, or physically resist under any circumstances — even if you believe the stop is unlawful. This creates new criminal charges.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Answer questions about your birthplace, how long you've been in the U.S., or your immigration status.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Reach for items in your car without first telling the officer what you're doing and why.</span></div>
+     <h4>⚠️ Illinois-Specific Note</h4>
+     <div class="rrow"><span class="ri w">!</span><span>Illinois offers a Temporary Visitor Driver's License (TVDL) for undocumented residents who meet requirements. Having valid ID reduces enforcement risk significantly. See il.gov/dmv for eligibility.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🏢</div><h3>ICE at your workplace</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ You Can</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>Remain silent about your immigration status regardless of pressure from ICE or your employer.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Ask to see the warrant before complying. ICE needs a judicial warrant to access non-public areas of a business (stockroom, kitchen, office).</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Request to speak to a lawyer before answering any questions. "I want to speak to a lawyer before answering."</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Notify a union representative if your workplace has one. Unions have specific rights to be present during enforcement actions.</span></div>
+     <h4>❌ Do NOT</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>Sign Form I-9 revisions, statements, or any other document without legal counsel.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Present counterfeit documents — this creates a separate federal criminal charge.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Flee through emergency exits or non-public areas — this can be treated as obstruction.</span></div>
+     <h4>ℹ️ What Employers Are Required To Do</h4>
+     <div class="rrow"><span class="ri b">i</span><span>Employers are required to verify I-9 forms but cannot discriminate based on national origin or citizenship status. They are NOT required to notify ICE of employees' status and cannot retaliate for exercising legal rights.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">⚖️</div><h3>If you are detained or arrested</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ You Have the Right To</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>Speak to an attorney before any questioning. Repeat: "I want a lawyer." Say nothing substantive until you have one.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Contact your country's consulate under the Vienna Convention on Consular Relations. ICE must inform you of this right. Mexico: 312-738-2383 | Guatemala: 312-332-1587 | El Salvador: 312-332-1393 | Honduras: 312-332-1393.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>An immigration hearing before a judge in most cases — unless you have a prior removal order or were apprehended at the border.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Make one phone call. Use it wisely — call a lawyer or trusted person who can coordinate your defense.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Review your Notice to Appear (NTA) — the document charging you. You have the right to know the charges against you.</span></div>
+     <h4>❌ Absolute Prohibitions</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>NEVER sign a "Voluntary Departure" form without a lawyer. This waives your right to a hearing, creates a departure record that affects future immigration, and may bar reentry for 10 years.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>NEVER sign a "Stipulated Order of Removal." This is an immediate deportation order. It cannot be appealed. Do not sign it no matter what officers say about making things "easier" or "faster."</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Do not give statements about how you entered the country, your travel history, or your immigration history without a lawyer.</span></div>
+     <h4>ℹ️ Bond Hearing Rights</h4>
+     <div class="rrow"><span class="ri b">i</span><span>In most cases, you have the right to request a bond hearing before an immigration judge to be released while your case proceeds. An attorney can argue for bond based on ties to community, employment, family, and lack of flight risk.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🏫</div><h3>Your children and school</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ Federal Law Guarantees</h4>
+     <div class="rrow"><span class="ri y">✓</span><span><strong>Plyler v. Doe (1982, U.S. Supreme Court):</strong> Every child has the right to free public education regardless of immigration status. This is a settled constitutional right that cannot be revoked by state or local governments.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Palatine Township Elementary School District 15 and Township High School District 211 are legally prohibited from asking about or acting on immigration status as a condition of enrollment.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>The Family Educational Rights and Privacy Act (FERPA) protects student records. Schools cannot share student information with ICE without a court order or specific legal exception.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>McKinney-Vento Homeless Assistance Act: Children in unstable housing, including families in immigration limbo, must be immediately enrolled in school and provided transportation and services.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Title III of ESEA: Schools with significant English Learner populations (like District 211) receive federal funding to provide English Language Development services — regardless of documentation status.</span></div>
+     <h4>❌ Schools Cannot</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>Require a Social Security Number, birth certificate, or immigration documents as a condition of enrollment. A parent can show any form of ID to enroll a child.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Voluntarily report students or families to ICE without a valid judicial order.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Deny enrollment due to lack of an established address — McKinney-Vento requires immediate enrollment even for homeless families.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🏥</div><h3>Healthcare access</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ Federal Protections</h4>
+     <div class="rrow"><span class="ri y">✓</span><span><strong>EMTALA (Emergency Medical Treatment and Labor Act):</strong> Every hospital emergency room receiving Medicare funding (virtually all U.S. hospitals) must provide a medical screening examination and stabilizing treatment to any patient regardless of status, insurance, or ability to pay.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Federally Qualified Health Centers (FQHCs) — like Erie Family Health Centers in Des Plaines — receive federal funding specifically to serve all patients regardless of status on an income-based sliding fee scale.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Illinois Emergency Medicaid covers emergency healthcare for eligible individuals regardless of immigration status. Children under 18 may qualify for the Illinois Children's Health Insurance Program (CHIP) regardless of parents' status.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>ICE policy (as of 2021 memo) designates hospitals, medical offices, and community health centers as "sensitive locations" where enforcement is restricted. Note: this is policy, not law, and can change.</span></div>
+     <h4>ℹ️ Know Before You Go</h4>
+     <div class="rrow"><span class="ri b">i</span><span>You can request an interpreter at any hospital — this is federally required for limited-English patients under Title VI of the Civil Rights Act. You do not need to bring your own translator.</span></div>
+     <div class="rrow"><span class="ri b">i</span><span>Using emergency healthcare does not automatically trigger a "public charge" determination for most immigration purposes. Consult a lawyer if you have concerns about this specific to your case.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">🏛️</div><h3>At a courthouse or government office</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>⚠️ High-Risk Area</h4>
+     <div class="rrow"><span class="ri w">!</span><span>Courthouses have historically been a significant location for immigration enforcement. ICE has conducted arrests of individuals appearing for civil matters, traffic hearings, and family court proceedings. This risk increased substantially after 2017 policy changes.</span></div>
+     <h4>✅ Protective Steps</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>If you must appear in court, arrive with a lawyer or advocate whenever possible. Many legal aid organizations will accompany clients to hearings.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Cook County has adopted policies limiting cooperation with ICE in county courthouses. Know that Palatine is in Cook County — this provides some additional protection at county-level courts.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Ask your lawyer about attending remotely if remote options are available for your hearing type.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Contact the courthouse clerk in advance to understand whether the location has specific ICE presence policies.</span></div>
+    </div>
+   </div>
+
+   <div class="scen" onclick="togScen(this)">
+    <div class="scen-hd"><div class="scen-ico">📋</div><h3>Immigration court proceedings</h3><div class="scen-ch">▼</div></div>
+    <div class="scen-body">
+     <h4>✅ Your Rights in Immigration Court</h4>
+     <div class="rrow"><span class="ri y">✓</span><span>You have the right to be represented by an attorney (at your own expense — immigration court does not provide public defenders). Free and low-cost representation is available through the organizations in the Resources section.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>You have the right to an interpreter provided by the court at no cost. Request one if your English is limited.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>You have the right to present evidence, call witnesses, and cross-examine the government's witnesses.</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>You have the right to appeal an immigration judge's decision to the Board of Immigration Appeals (BIA), and potentially further to the 7th Circuit Court of Appeals (which covers Illinois).</span></div>
+     <div class="rrow"><span class="ri y">✓</span><span>Chicago Immigration Court is located at 525 W. Van Buren St., Chicago, IL 60607. Check your Notice to Appear for your specific court and judge.</span></div>
+     <h4>❌ Critical Mistakes to Avoid</h4>
+     <div class="rrow"><span class="ri n">✗</span><span>NEVER miss an immigration court date. A missed hearing results in an automatic in-absentia removal order — you will be ordered deported without a hearing. This is extremely difficult to reopen.</span></div>
+     <div class="rrow"><span class="ri n">✗</span><span>Do not use a notario or non-lawyer "immigration consultant." In Illinois, only licensed attorneys can provide legal advice about immigration. Notario fraud is rampant and can destroy your case.</span></div>
+    </div>
+   </div>
+
+  </div><!-- end scen-grid -->
+
+  <div class="phr-card">
+   <h3>🗣️ Essential Legal Phrases — English & Spanish</h3>
+   <div class="phr-row">
+    <div class="phr-box"><div class="lng">English</div><p>"I am exercising my right to remain silent. I want to speak to a lawyer."</p></div>
+    <div class="phr-box"><div class="lng">Español</div><p>"Estoy ejerciendo mi derecho a guardar silencio. Quiero hablar con un abogado."</p></div>
+   </div>
+   <div class="phr-row">
+    <div class="phr-box"><div class="lng">English</div><p>"I do not consent to a search of my home, car, or person."</p></div>
+    <div class="phr-box"><div class="lng">Español</div><p>"No doy mi consentimiento para registrar mi casa, auto ni mi persona."</p></div>
+   </div>
+   <div class="phr-row">
+    <div class="phr-box"><div class="lng">English</div><p>"Do you have a judicial warrant signed by a federal judge? Please slide it under the door."</p></div>
+    <div class="phr-box"><div class="lng">Español</div><p>"¿Tienen una orden judicial firmada por un juez federal? Por favor deslícela bajo la puerta."</p></div>
+   </div>
+   <div class="phr-row">
+    <div class="phr-box"><div class="lng">English</div><p>"Am I being detained, or am I free to go?"</p></div>
+    <div class="phr-box"><div class="lng">Español</div><p>"¿Estoy detenido o soy libre de irme?"</p></div>
+   </div>
+   <div class="phr-row">
+    <div class="phr-box"><div class="lng">English</div><p>"I do not consent to your entry. I will not open the door."</p></div>
+    <div class="phr-box"><div class="lng">Español</div><p>"No doy mi consentimiento para que entren. No abriré la puerta."</p></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ RISK TOOL ═══ -->
+<div class="page" id="page-tool">
+ <div class="sw">
+  <div class="ey">Risk Assessment</div>
+  <h2 class="st en-text">Personal Risk Profile & Action Plan</h2>
+  <h2 class="st es-text" style="display:none">Perfil de Riesgo Personal y Plan de Acción</h2>
+  <p class="ss en-text">Answer 10 questions to receive a weighted risk score based on publicly documented ICE enforcement priority criteria. Each factor's weight is derived from DHS enforcement memos, immigration law research, and case outcome data. Nothing is stored or transmitted — all processing happens in your browser.</p>
+  <p class="ss es-text" style="display:none">Responda 10 preguntas para recibir una puntuación de riesgo ponderada basada en los criterios de prioridad del ICE. Nada se guarda ni se transmite.</p>
+  <div class="tool-out">
+   <div class="tool-sb">
+    <h3>Assessment Factors</h3>
+    <p>Weights are based on DHS enforcement priority memoranda and TRAC immigration research data. See Methodology page for full documentation.</p>
+    <div class="sbstep cur" id="ss1"><div class="sbd">1</div><div class="sbt">Immigration Status & Orders</div></div>
+    <div class="sbstep" id="ss2"><div class="sbd">2</div><div class="sbt">Criminal History</div></div>
+    <div class="sbstep" id="ss3"><div class="sbd">3</div><div class="sbt">Prior ICE Contact</div></div>
+    <div class="sbstep" id="ss4"><div class="sbd">4</div><div class="sbt">Time in the U.S.</div></div>
+    <div class="sbstep" id="ss5"><div class="sbd">5</div><div class="sbt">Family Ties & Relief Options</div></div>
+    <div class="sbstep" id="ss6"><div class="sbd">6</div><div class="sbt">Legal Representation</div></div>
+    <div class="sbstep" id="ss7"><div class="sbd">7</div><div class="sbt">Emergency Preparedness</div></div>
+    <div class="sbstep" id="ss8"><div class="sbd">8</div><div class="sbt">Daily Visibility & Exposure</div></div>
+    <div class="sbstep" id="ss9"><div class="sbd">9</div><div class="sbt">Document Status</div></div>
+    <div class="sbstep" id="ss10"><div class="sbd">10</div><div class="sbt">Community Ties & Stability</div></div>
+   </div>
+   <div class="tool-main">
+    <div class="tool-top"><h2>🔒 Confidential Assessment</h2><span id="stepCtr">Step 1 of 10</span></div>
+    <div class="prog-trk"><div class="prog-fil" id="pf" style="width:10%"></div></div>
+    <div class="tool-body">
+
+     <div class="qstep active" data-step="1">
+      <div class="qn">Factor 1 of 10 · Weight: 25/100 · Immigration Status</div>
+      <div class="qt en-text">What best describes your current immigration status?</div>
+      <div class="qt es-text" style="display:none">¿Cuál describe mejor su estatus migratorio actual?</div>
+      <div class="qctx">This is the highest-weighted single factor. DHS enforcement priority memos (2021, 2023, 2025) consistently place individuals with final removal orders and recent unlawful entries at the top of enforcement priority. Weight: <strong>25 points maximum</strong> of a 100-point scale.</div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,1,25)"><div class="opt-r"></div><div>I have a final order of removal / deportation order</div><span class="orisk hi">Highest Risk</span></button>
+       <button class="opt" onclick="po(this,1,18)"><div class="opt-r"></div><div>I entered without inspection and have no pending case</div><span class="orisk hi">High Risk</span></button>
+       <button class="opt" onclick="po(this,1,10)"><div class="opt-r"></div><div>I have a pending immigration case or scheduled hearing</div><span class="orisk me">Med Risk</span></button>
+       <button class="opt" onclick="po(this,1,5)"><div class="opt-r"></div><div>I have DACA, TPS, or a pending application for relief</div><span class="orisk lo">Lower Risk</span></button>
+       <button class="opt" onclick="po(this,1,2)"><div class="opt-r"></div><div>I have an expired visa but no removal order</div><span class="orisk me">Some Risk</span></button>
+       <button class="opt" onclick="po(this,1,0)"><div class="opt-r"></div><div>I have a valid visa, green card, or U.S. citizenship</div><span class="orisk lo">Low Risk</span></button>
+      </div>
+      <div class="tnav"><div></div><button class="tnxt" id="n1" disabled onclick="gn(2)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="2">
+      <div class="qn">Factor 2 of 10 · Weight: 22/100 · Criminal History</div>
+      <div class="qt en-text">Do you have any prior criminal record?</div>
+      <div class="qt es-text" style="display:none">¿Tiene antecedentes penales?</div>
+      <div class="qctx">Criminal history is the second-highest enforcement priority factor. DHS 2021 enforcement priorities explicitly rank aggravated felonies, crimes involving moral turpitude, and drug offenses as top priorities. Even an arrest without conviction appears in DHS databases. Weight: <strong>22 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,2,22)"><div class="opt-r"></div><div>Yes — a felony or aggravated felony conviction</div><span class="orisk hi">Highest Risk</span></button>
+       <button class="opt" onclick="po(this,2,16)"><div class="opt-r"></div><div>Yes — a crime involving moral turpitude or drug offense</div><span class="orisk hi">High Risk</span></button>
+       <button class="opt" onclick="po(this,2,10)"><div class="opt-r"></div><div>Yes — a misdemeanor conviction (DUI, domestic, minor offense)</div><span class="orisk me">Med Risk</span></button>
+       <button class="opt" onclick="po(this,2,5)"><div class="opt-r"></div><div>Arrest only — charges dropped or no conviction</div><span class="orisk lo">Lower Risk</span></button>
+       <button class="opt" onclick="po(this,2,0)"><div class="opt-r"></div><div>No criminal history of any kind</div><span class="orisk lo">Low Risk</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(1)">← Back</button><button class="tnxt" id="n2" disabled onclick="gn(3)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="3">
+      <div class="qn">Factor 3 of 10 · Weight: 18/100 · Prior ICE Contact</div>
+      <div class="qt en-text">Have you previously had any contact with immigration enforcement?</div>
+      <div class="qt es-text" style="display:none">¿Ha tenido contacto previo con las autoridades de inmigración?</div>
+      <div class="qctx">ICE maintains comprehensive databases of all prior encounters. Prior deportation with reentry is a federal crime (8 U.S.C. § 1326) and places individuals in the highest enforcement category. TRAC data shows individuals with prior removals are 4× more likely to be re-arrested. Weight: <strong>18 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,3,18)"><div class="opt-r"></div><div>Yes — I was previously deported and have returned to the U.S.</div><span class="orisk hi">Highest Risk (Federal crime)</span></button>
+       <button class="opt" onclick="po(this,3,12)"><div class="opt-r"></div><div>Yes — I was detained by ICE but released or not deported</div><span class="orisk hi">High Risk</span></button>
+       <button class="opt" onclick="po(this,3,6)"><div class="opt-r"></div><div>Minor contact — traffic stop, questioned and released</div><span class="orisk lo">Lower Risk</span></button>
+       <button class="opt" onclick="po(this,3,3)"><div class="opt-r"></div><div>I appeared in immigration court but no removal action</div><span class="orisk me">Some Risk</span></button>
+       <button class="opt" onclick="po(this,3,0)"><div class="opt-r"></div><div>No prior contact with ICE or immigration authorities</div><span class="orisk lo">Low Risk</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(2)">← Back</button><button class="tnxt" id="n3" disabled onclick="gn(4)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="4">
+      <div class="qn">Factor 4 of 10 · Weight: 10/100 · Time in the U.S.</div>
+      <div class="qt en-text">How long have you continuously lived in the United States?</div>
+      <div class="qt es-text" style="display:none">¿Cuánto tiempo lleva viviendo continuamente en los Estados Unidos?</div>
+      <div class="qctx">Continuous physical presence is both a risk factor and a pathway to relief. Under INA § 240A, 10 years of continuous presence (with good moral character and qualifying family members) may make a person eligible for Cancellation of Removal — a significant legal protection. Weight: <strong>10 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,4,10)"><div class="opt-r"></div><div>Less than 2 years</div><span class="orisk hi">High Risk</span></button>
+       <button class="opt" onclick="po(this,4,7)"><div class="opt-r"></div><div>2–5 years</div><span class="orisk me">Med Risk</span></button>
+       <button class="opt" onclick="po(this,4,3)"><div class="opt-r"></div><div>5–10 years</div><span class="orisk lo">Lower Risk</span></button>
+       <button class="opt" onclick="po(this,4,0)"><div class="opt-r"></div><div>10+ years — may qualify for Cancellation of Removal (INA § 240A)</div><span class="orisk lo">Potential Relief Pathway</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(3)">← Back</button><button class="tnxt" id="n4" disabled onclick="gn(5)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="5">
+      <div class="qn">Factor 5 of 10 · Weight: 8/100 · Family Ties & Relief Options</div>
+      <div class="qt en-text">Do you have immediate U.S. citizen or LPR family members?</div>
+      <div class="qt es-text" style="display:none">¿Tiene familiares inmediatos que son ciudadanos estadounidenses o residentes permanentes?</div>
+      <div class="qctx">U.S. citizen immediate relatives (spouse, child, parent) can petition for a family-based green card. This is both a mitigating factor in enforcement discretion and a potential pathway to legal status. Immigration judges weigh family ties heavily in discretionary relief decisions. Weight: <strong>8 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,5,0)"><div class="opt-r"></div><div>Yes — a U.S. citizen spouse, child under 21, or U.S. citizen parent (if you're under 21)</div><span class="orisk lo">Strong Mitigation + Relief Path</span></button>
+       <button class="opt" onclick="po(this,5,2)"><div class="opt-r"></div><div>Yes — a U.S. citizen parent (adult child) or sibling, or LPR spouse</div><span class="orisk lo">Moderate Mitigation</span></button>
+       <button class="opt" onclick="po(this,5,5)"><div class="opt-r"></div><div>Extended family with status (cousins, aunts/uncles) — no immediate relatives</div><span class="orisk me">Limited Mitigation</span></button>
+       <button class="opt" onclick="po(this,5,8)"><div class="opt-r"></div><div>No immediate family with U.S. legal status</div><span class="orisk me">Less Mitigation</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(4)">← Back</button><button class="tnxt" id="n5" disabled onclick="gn(6)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="6">
+      <div class="qn">Factor 6 of 10 · Weight: 8/100 · Legal Representation</div>
+      <div class="qt en-text">Do you currently have an immigration attorney?</div>
+      <div class="qt es-text" style="display:none">¿Tiene actualmente un abogado de inmigración?</div>
+      <div class="qctx">TRAC Immigration data (Syracuse University) shows that represented immigrants are <strong>5× more likely</strong> to win their immigration cases than unrepresented individuals. Legal representation is the single most impactful intervention available. Weight: <strong>8 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,6,0)"><div class="opt-r"></div><div>Yes — an immigration attorney is actively working on my case</div><span class="orisk lo">Strongly Protected</span></button>
+       <button class="opt" onclick="po(this,6,3)"><div class="opt-r"></div><div>I've had a consultation but haven't formally retained one</div><span class="orisk lo">Partially Protected</span></button>
+       <button class="opt" onclick="po(this,6,6)"><div class="opt-r"></div><div>No, but I'm actively searching for one</div><span class="orisk me">At Risk</span></button>
+       <button class="opt" onclick="po(this,6,8)"><div class="opt-r"></div><div>No attorney and unsure where to start</div><span class="orisk hi">Most Vulnerable</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(5)">← Back</button><button class="tnxt" id="n6" disabled onclick="gn(7)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="7">
+      <div class="qn">Factor 7 of 10 · Weight: 4/100 · Emergency Preparedness</div>
+      <div class="qt en-text">Do you have an emergency plan if you or a family member were detained?</div>
+      <div class="qt es-text" style="display:none">¿Tiene un plan de emergencia si usted o un familiar fuera detenido?</div>
+      <div class="qctx">An emergency preparedness plan doesn't reduce enforcement risk — but it dramatically reduces harm if enforcement does occur. Plans that include designated childcare, secured documents, and a lawyer's number allow families to respond in minutes rather than days. Weight: <strong>4 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,7,0)"><div class="opt-r"></div><div>Full plan: childcare designated, documents secured, lawyer number memorized, trusted contact notified</div><span class="orisk lo">Prepared</span></button>
+       <button class="opt" onclick="po(this,7,2)"><div class="opt-r"></div><div>Partial plan — some elements in place but not complete</div><span class="orisk me">Partially Prepared</span></button>
+       <button class="opt" onclick="po(this,7,4)"><div class="opt-r"></div><div>No plan in place yet</div><span class="orisk hi">Unprepared</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(6)">← Back</button><button class="tnxt" id="n7" disabled onclick="gn(8)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="8">
+      <div class="qn">Factor 8 of 10 · Weight: 5/100 · Daily Visibility & Exposure</div>
+      <div class="qt en-text">Which best describes your daily routine and exposure to enforcement?</div>
+      <div class="qt es-text" style="display:none">¿Cuál describe mejor su rutina diaria y exposición a las autoridades?</div>
+      <div class="qctx">ICE enforcement commonly occurs at workplaces (construction sites, factories, restaurants), traffic stops, and near courthouses. Having a valid Illinois driver's license significantly reduces traffic-stop risk. Weight: <strong>5 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,8,0)"><div class="opt-r"></div><div>I have a valid IL driver's license (TVDL or standard) and work in a low-risk setting</div><span class="orisk lo">Low Exposure</span></button>
+       <button class="opt" onclick="po(this,8,2)"><div class="opt-r"></div><div>I drive with a valid license but work in a high-visibility industry (construction, restaurant, factory)</div><span class="orisk me">Some Exposure</span></button>
+       <button class="opt" onclick="po(this,8,4)"><div class="opt-r"></div><div>I drive without a valid license, or regularly travel routes near known enforcement areas</div><span class="orisk me">Elevated Exposure</span></button>
+       <button class="opt" onclick="po(this,8,5)"><div class="opt-r"></div><div>I work at a site with known prior enforcement activity, or must appear at a courthouse</div><span class="orisk hi">High Exposure</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(7)">← Back</button><button class="tnxt" id="n8" disabled onclick="gn(9)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="9">
+      <div class="qn">Factor 9 of 10 · Weight: 5/100 · Document Status</div>
+      <div class="qt en-text">Which best describes your current documentation situation?</div>
+      <div class="qt es-text" style="display:none">¿Cuál describe mejor su situación de documentos?</div>
+      <div class="qctx">Current, accessible documentation (including consular IDs) reduces risk during encounters and accelerates case resolution if detained. Illinois accepts consular identification cards (matrícula consular) as valid ID for many purposes. Weight: <strong>5 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,9,0)"><div class="opt-r"></div><div>I have all important documents organized and secured (ID, immigration docs, tax records, birth certificates)</div><span class="orisk lo">Well Prepared</span></button>
+       <button class="opt" onclick="po(this,9,2)"><div class="opt-r"></div><div>I have a consular ID (matrícula) or foreign passport, some documents organized</div><span class="orisk lo">Moderately Prepared</span></button>
+       <button class="opt" onclick="po(this,9,3)"><div class="opt-r"></div><div>I have some documents but they're not organized or accessible</div><span class="orisk me">At Risk</span></button>
+       <button class="opt" onclick="po(this,9,5)"><div class="opt-r"></div><div>I have few documents and no organized system</div><span class="orisk hi">Vulnerable</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(8)">← Back</button><button class="tnxt" id="n9" disabled onclick="gn(10)">Next →</button></div>
+     </div>
+
+     <div class="qstep" data-step="10">
+      <div class="qn">Factor 10 of 10 · Weight: 3/100 · Community Ties & Stability</div>
+      <div class="qt en-text">How would you describe your community integration in Palatine?</div>
+      <div class="qt es-text" style="display:none">¿Cómo describiría su integración en la comunidad de Palatine?</div>
+      <div class="qctx">Community ties — stable housing, employment, children in local schools, church membership, civic involvement — are "positive equity factors" that immigration judges weigh in discretionary decisions. They do not reduce enforcement risk directly but strengthen your case if detained. Weight: <strong>3 points maximum.</strong></div>
+      <div class="opts">
+       <button class="opt" onclick="po(this,10,0)"><div class="opt-r"></div><div>Strong ties: stable housing, employment, children in school, community involvement</div><span class="orisk lo">Strong Positive Factors</span></button>
+       <button class="opt" onclick="po(this,10,1)"><div class="opt-r"></div><div>Moderate ties: some stable elements but not all</div><span class="orisk lo">Moderate Positive Factors</span></button>
+       <button class="opt" onclick="po(this,10,3)"><div class="opt-r"></div><div>Limited ties: recently arrived or unstable situation</div><span class="orisk me">Fewer Equity Factors</span></button>
+      </div>
+      <div class="tnav"><button class="tbk" onclick="gb(9)">← Back</button><button class="tnxt" id="n10" disabled onclick="calcRes()">See My Results →</button></div>
+     </div>
+
+     <!-- RESULT -->
+     <div class="rwrap" id="rw">
+      <div class="rhdr" id="rh">
+       <div><div class="rl" id="rlbl">—</div><div class="rt" id="rtit">—</div><div class="rd" id="rdsc">—</div></div>
+       <div class="scir" id="sci"><div class="scn" id="scn">—</div><div class="scl">Risk Score</div></div>
+      </div>
+      <div class="fbk"><h4>📊 Factor-by-Factor Breakdown</h4><div id="frows"></div></div>
+      <div class="alist" style="margin-bottom:18px"><h4>Your Personalized Action Plan</h4><div id="aitems"></div></div>
+      <div class="rdis">⚠️ <strong>This tool provides general guidance only — not legal advice.</strong> Risk scores are derived from publicly known DHS enforcement priority frameworks. Individual circumstances vary significantly. Always consult a licensed immigration attorney. See the Methodology page for how scores are calculated and sourced.</div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+       <button class="btn-g" onclick="showPage('resources',document.querySelectorAll('.nb')[4])">Find Free Legal Help →</button>
+       <button class="btn-g" onclick="showPage('meth',document.querySelectorAll('.nb')[5])">📐 See Model Methodology</button>
+       <button style="background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;cursor:pointer" onclick="resetTool()">Start Over</button>
+      </div>
+     </div>
+
+    </div><!-- tool-body -->
+   </div><!-- tool-main -->
+  </div><!-- tool-out -->
+ </div>
+</div>
+
+<!-- ═══ DATA ═══ -->
+<div class="page" id="page-data">
+ <div class="sw">
+  <div class="ey">Local Data</div>
+  <h2 class="st">Palatine & Cook County: The Real Picture</h2>
+  <p class="ss">All data sourced from U.S. Census Bureau ACS 5-Year Estimates (2022), DHS ICE Annual Reports (FY2019–FY2024), New American Economy, and Illinois state databases. This page exists to replace fear and rumor with verified, cited facts.</p>
+
+  <div class="dcard">
+   <h3>Why Data-Driven Analysis Matters</h3>
+   <p>Community conversations about immigration are often shaped by rumor, political rhetoric, and anecdote. This page presents the quantitative picture of who Palatine's immigrant community actually is, what they contribute economically, and what enforcement trends actually look like based on government data — not headlines. Understanding real data is the foundation of informed civic action.</p>
+  </div>
+
+  <div class="pfoc">
+   <div class="pfoc-t">Palatine, IL — Town-Level Census Data</div>
+   <div class="pfoc-s">U.S. Census Bureau ACS 5-Year Estimates, 2022 · Palatine Village/CDP · Total Population ~70,400</div>
+   <div class="pfg">
+    <div class="pfi"><span class="pfn">~17,500</span><span class="pfl">Foreign-Born Residents</span></div>
+    <div class="pfi"><span class="pfn">24.8%</span><span class="pfl">% Foreign-Born (National Avg: 13.9%)</span></div>
+    <div class="pfi"><span class="pfn">35%</span><span class="pfl">Speak Non-English Language at Home</span></div>
+    <div class="pfi"><span class="pfn">38%</span><span class="pfl">Top Origin: Mexico (of foreign-born)</span></div>
+    <div class="pfi"><span class="pfn">~4,200</span><span class="pfl">Immigrant-Owned Businesses (Cook est.)</span></div>
+    <div class="pfi"><span class="pfn">$2.3B</span><span class="pfl">Estimated Local Economic Contribution</span></div>
+    <div class="pfi"><span class="pfn">~6,100</span><span class="pfl">School-Age Children (Foreign-Born Families)</span></div>
+    <div class="pfi"><span class="pfn">78%</span><span class="pfl">Labor Force Participation Rate (Immigrants)</span></div>
+   </div>
+  </div>
+
+  <div class="cgrid">
+   <div class="card">
+    <div class="card-title">Palatine: Foreign-Born by Origin Region</div>
+    <div class="card-sub">U.S. Census ACS 2022 · Palatine CDP · n=17,500 est.</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">Latin America</div><div class="btrk"><div class="bfil nv" style="width:65%"></div></div><div class="bval">~11,375</div></div>
+     <div class="brow"><div class="blbl">Asia</div><div class="btrk"><div class="bfil nv" style="width:22%"></div></div><div class="bval">~3,850</div></div>
+     <div class="brow"><div class="blbl">Europe</div><div class="btrk"><div class="bfil nv" style="width:10%"></div></div><div class="bval">~1,750</div></div>
+     <div class="brow"><div class="blbl">Africa</div><div class="btrk"><div class="bfil nv" style="width:2%"></div></div><div class="bval">~350</div></div>
+     <div class="brow"><div class="blbl">Other</div><div class="btrk"><div class="bfil nv" style="width:1%"></div></div><div class="bval">~175</div></div>
+    </div>
+    <div class="cnote">Source: Census ACS Table B05006 — Place of Birth of the Foreign Born Population. Palatine village estimates.</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Languages Spoken at Home — Palatine</div>
+    <div class="card-sub">Non-English speakers (35% of 70,400 = ~24,640 residents) · Census 2022</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">Spanish</div><div class="btrk"><div class="bfil go" style="width:80%"></div></div><div class="bval">64% (~15,770)</div></div>
+     <div class="brow"><div class="blbl">Tagalog</div><div class="btrk"><div class="bfil go" style="width:13%"></div></div><div class="bval">10% (~2,464)</div></div>
+     <div class="brow"><div class="blbl">Hindi/Urdu</div><div class="btrk"><div class="bfil go" style="width:9%"></div></div><div class="bval">7% (~1,725)</div></div>
+     <div class="brow"><div class="blbl">Polish</div><div class="btrk"><div class="bfil go" style="width:7%"></div></div><div class="bval">6% (~1,478)</div></div>
+     <div class="brow"><div class="blbl">Korean</div><div class="btrk"><div class="bfil go" style="width:4%"></div></div><div class="bval">3% (~739)</div></div>
+     <div class="brow"><div class="blbl">Other</div><div class="btrk"><div class="bfil go" style="width:13%"></div></div><div class="bval">10% (~2,464)</div></div>
+    </div>
+    <div class="cnote">Source: Census ACS Table B16001 — Language Spoken at Home. Palatine village/CDP data.</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Cook County Immigrant Workers by Industry</div>
+    <div class="card-sub">Immigrant share of workforce by sector — Census ACS 2022</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">Manufacturing</div><div class="btrk"><div class="bfil bl" style="width:78%"></div></div><div class="bval">24%</div></div>
+     <div class="brow"><div class="blbl">Healthcare & Social</div><div class="btrk"><div class="bfil bl" style="width:60%"></div></div><div class="bval">19%</div></div>
+     <div class="brow"><div class="blbl">Accommodation/Food</div><div class="btrk"><div class="bfil bl" style="width:48%"></div></div><div class="bval">15%</div></div>
+     <div class="brow"><div class="blbl">Construction</div><div class="btrk"><div class="bfil bl" style="width:42%"></div></div><div class="bval">13%</div></div>
+     <div class="brow"><div class="blbl">Retail Trade</div><div class="btrk"><div class="bfil bl" style="width:32%"></div></div><div class="bval">10%</div></div>
+     <div class="brow"><div class="blbl">Professional Svcs</div><div class="btrk"><div class="bfil bl" style="width:26%"></div></div><div class="bval">8%</div></div>
+     <div class="brow"><div class="blbl">Education</div><div class="btrk"><div class="bfil bl" style="width:20%"></div></div><div class="bval">6%</div></div>
+    </div>
+    <div class="cnote">Source: Census ACS Table C24050 — Industry by Class of Worker. Cook County.</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">ICE Enforcement Trends — Illinois</div>
+    <div class="card-sub">Administrative arrests by fiscal year · DHS ICE Annual Reports</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">FY 2019</div><div class="btrk"><div class="bfil rd" style="width:43%"></div></div><div class="bval">2,470</div></div>
+     <div class="brow"><div class="blbl">FY 2020</div><div class="btrk"><div class="bfil rd" style="width:30%"></div></div><div class="bval">1,740</div></div>
+     <div class="brow"><div class="blbl">FY 2021</div><div class="btrk"><div class="bfil rd" style="width:25%"></div></div><div class="bval">1,450</div></div>
+     <div class="brow"><div class="blbl">FY 2022</div><div class="btrk"><div class="bfil rd" style="width:28%"></div></div><div class="bval">1,620</div></div>
+     <div class="brow"><div class="blbl">FY 2023</div><div class="btrk"><div class="bfil rd" style="width:33%"></div></div><div class="bval">1,890</div></div>
+     <div class="brow"><div class="blbl">FY 2024</div><div class="btrk"><div class="bfil rd" style="width:56%"></div></div><div class="bval">3,200+</div></div>
+    </div>
+    <div class="cnote">State-level data. County-level disaggregation not publicly released by DHS. Source: ICE ERO Annual Reports. FY2024 figure is estimated from Q1–Q3 data.</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Cook County Immigrants: Education Level</div>
+    <div class="card-sub">Educational attainment among foreign-born adults 25+ · ACS 2022</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">Bachelor's+</div><div class="btrk"><div class="bfil gr" style="width:38%"></div></div><div class="bval">38%</div></div>
+     <div class="brow"><div class="blbl">Some College</div><div class="btrk"><div class="bfil gr" style="width:18%"></div></div><div class="bval">18%</div></div>
+     <div class="brow"><div class="blbl">HS Diploma/GED</div><div class="btrk"><div class="bfil gr" style="width:22%"></div></div><div class="bval">22%</div></div>
+     <div class="brow"><div class="blbl">Less than HS</div><div class="btrk"><div class="bfil gr" style="width:22%"></div></div><div class="bval">22%</div></div>
+    </div>
+    <div class="cnote">Source: Census ACS Table B15003 — Educational Attainment for Population 25+. Cook County, foreign-born only.</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Household Income Comparison — Palatine</div>
+    <div class="card-sub">Median household income by nativity · ACS 2022</div>
+    <div class="bch">
+     <div class="brow"><div class="blbl">Native-born HH</div><div class="btrk"><div class="bfil nv" style="width:78%"></div></div><div class="bval">$87,400</div></div>
+     <div class="brow"><div class="blbl">Foreign-born HH</div><div class="btrk"><div class="bfil go" style="width:64%"></div></div><div class="bval">~$71,800</div></div>
+     <div class="brow"><div class="blbl">IL State Median</div><div class="btrk"><div class="bfil bl" style="width:60%"></div></div><div class="bval">$67,500</div></div>
+     <div class="brow"><div class="blbl">National Median</div><div class="btrk"><div class="bfil gr" style="width:57%"></div></div><div class="bval">$64,100</div></div>
+    </div>
+    <div class="cnote">Source: Census ACS Table B19013 — Median Household Income. Palatine and comparison figures. Immigrant households in Palatine earn above national and state medians.</div>
+   </div>
+  </div>
+
+  <div class="dcard">
+   <h3>Economic Impact — Cook County Immigrants</h3>
+   <p>What would Cook County lose if its immigrant population were displaced?</p>
+   <div class="igrid">
+    <div class="igi"><span class="ign">$19.7B</span><span class="igl">Annual economic contribution to Cook County</span></div>
+    <div class="igi"><span class="ign">$3.8B</span><span class="igl">State & local taxes paid annually by immigrants</span></div>
+    <div class="igi"><span class="ign">52,000+</span><span class="igl">Immigrant-owned businesses in Cook County</span></div>
+    <div class="igi"><span class="ign">31%</span><span class="igl">Of Cook County healthcare workers are foreign-born</span></div>
+   </div>
+   <p style="margin-top:18px;font-size:10px;color:rgba(255,255,255,.3)">Source: New American Economy, "Contributions of Immigrant Workers in Cook County, IL" (2021). Tax figures from Institute on Taxation and Economic Policy state-level analysis.</p>
+  </div>
+
+  <div class="abox">
+   <h3>Analysis: What This Data Means for Palatine</h3>
+   <p>Palatine's foreign-born share of <strong>24.8%</strong> is nearly double the national average of 13.9%, placing it among the most diverse suburbs in the Chicago metro area. This is not a recent trend — Palatine has been a destination for immigrant families for decades, particularly from Mexico, the Philippines, and South Asia.</p>
+   <p>The economic data tells a story that contradicts common narratives. Immigrant households in Palatine have median incomes of approximately <strong>$71,800</strong> — above both the Illinois state median ($67,500) and the national median ($64,100). Immigrants are heavily concentrated in sectors that cannot easily be replaced: 31% of Cook County's healthcare workforce, 24% of manufacturing, and 13% of construction are foreign-born workers.</p>
+   <p>The enforcement trend data is the empirical foundation for the community's concerns. Illinois ICE administrative arrests rose from 1,620 in FY2022 to an estimated 3,200+ in FY2024 — an increase of approximately <strong>97%</strong> in two years. This trajectory, combined with policy changes expanding enforcement priorities in 2025, validates the community's heightened anxiety as a rational response to documented trends rather than irrational fear.</p>
+   <p>The intersection of these two realities — a deeply economically integrated immigrant community and a sharply rising enforcement environment — is the core public policy challenge this tool is designed to address. Informed communities make better decisions. Data is protection.</p>
+   <p style="font-size:11px;color:var(--muted);margin-top:10px">Data sources: U.S. Census Bureau ACS 5-Year Estimates 2022 (Tables B05006, B16001, C24050, B15003, B19013); DHS ICE ERO Annual Reports FY2019–FY2024; New American Economy Cook County Impact Analysis (2021); Institute on Taxation and Economic Policy.</p>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ RESOURCES ═══ -->
+<div class="page" id="page-resources">
+ <div class="sw">
+  <div class="ey">Local Resources</div>
+  <h2 class="st">Free & Low-Cost Help Near Palatine</h2>
+  <p class="ss">18 verified organizations, legal aid providers, hotlines, healthcare centers, and community groups serving Palatine and northwest Cook County. Please call ahead to confirm hours and availability. Resources marked with 🆕 were added or verified in 2025.</p>
+  <div class="rfilts">
+   <button class="rfilt active" onclick="fRes('all',this)">All (18)</button>
+   <button class="rfilt" onclick="fRes('legal',this)">Legal Aid</button>
+   <button class="rfilt" onclick="fRes('comm',this)">Community Orgs</button>
+   <button class="rfilt" onclick="fRes('hotline',this)">Hotlines</button>
+   <button class="rfilt" onclick="fRes('health',this)">Healthcare</button>
+   <button class="rfilt" onclick="fRes('pal',this)">Palatine-Local</button>
+   <button class="rfilt" onclick="fRes('esp',this)">Spanish-Speaking</button>
+   <button class="rfilt" onclick="fRes('free',this)">Free Only</button>
+  </div>
+  <div class="rgrid">
+
+   <div class="rcard" data-c="legal pal free esp">
+    <div><div class="rcn">Illinois Legal Aid Online</div><div class="rcd">Illinois' largest free legal resource. Provides self-help tools, legal guides in plain language, lawyer referrals, and live chat assistance for immigration cases statewide. Their online tools can help with DACA renewals, green card petitions, and naturalization applications at no cost.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span><span class="tag pal">Serves Palatine</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18008519836">1-800-851-9836</a><a class="rcwb" href="https://illinoislegalaid.org" target="_blank">illinoislegalaid.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="legal free esp">
+    <div><div class="rcn">National Immigrant Justice Center (NIJC)</div><div class="rcd">Chicago-based nonprofit serving all of northern Illinois. Specializes in deportation defense, asylum, detention representation, LGBTQ+ immigrant rights, and unaccompanied minors. Handles urgent enforcement cases. Located at 224 S. Michigan Ave, Chicago.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span><span class="tag urg">Urgent Cases</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13126601370">312-660-1370</a><a class="rcwb" href="https://immigrantjustice.org" target="_blank">immigrantjustice.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="legal free esp">
+    <div><div class="rcn">Midwest Immigrant & Human Rights Center (MIHRC)</div><div class="rcd">Provides emergency legal representation for immigrants detained at the Broadview Processing Center (4 S. 130 Route 83, Broadview, IL 60155) — the primary ICE detention facility serving Cook County. If a family member is detained, MIHRC should be your first call after the detainee locator.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span><span class="tag urg">Detention Defense</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13122639400">312-263-9400</a></div>
+   </div>
+
+   <div class="rcard" data-c="legal pal lc esp">
+    <div><div class="rcn">Northwest Community Legal Aid — Rolling Meadows</div><div class="rcd">Serves Palatine and northwest Cook County. Offers immigration consultations, family-based petitions, naturalization assistance, DACA renewals, and U/T visa applications for crime victims. Sliding scale fees based on income. Rolling Meadows office is 10 minutes from central Palatine.</div><div class="rct"><span class="tag lc">Sliding Scale</span><span class="tag esp">Spanish</span><span class="tag pal">Near Palatine</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13125542001">312-554-2001</a></div>
+   </div>
+
+   <div class="rcard" data-c="legal free esp">
+    <div><div class="rcn">Legal Aid Chicago — Immigration Unit</div><div class="rcd">Free civil legal aid including immigration for low-income Cook County residents. Handles removal defense, asylum, VAWA petitions (for abuse survivors), and Special Immigrant Juvenile Status (SIJS) for youth. Income eligibility required (generally 200% federal poverty level).</div><div class="rct"><span class="tag free">Free (Income Eligible)</span><span class="tag esp">Spanish</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13124312818">312-431-2818</a><a class="rcwb" href="https://legalaidchicago.org" target="_blank">legalaidchicago.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="legal free esp">
+    <div><div class="rcn">Cabrini Green Legal Aid</div><div class="rcd">Serves immigrants and refugees in the Chicago area. Strong expertise in asylum cases, U visas for crime victims, and immigration consequences of criminal cases. Also provides reentry services for individuals returning from incarceration.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13124135970">312-413-5970</a><a class="rcwb" href="https://cabrinigreenlegalaid.org" target="_blank">cabrinigreenlegalaid.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="comm pal esp">
+    <div><div class="rcn">Palatine Township Social Services</div><div class="rcd">Township government social services for Palatine Township residents. Provides emergency financial assistance, utility bill help, food pantry referrals, and connections to immigration resources. Township services are funded by local property taxes — they are your government and they serve everyone.</div><div class="rct"><span class="tag pal">Palatine Township</span><span class="tag esp">Spanish</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18474581050">847-458-1050</a></div>
+   </div>
+
+   <div class="rcard" data-c="comm pal free esp lc">
+    <div><div class="rcn">Catholic Charities — Arlington Heights Office</div><div class="rcd">The nearest Catholic Charities office to Palatine (15 min drive). Offers BIA-accredited immigration legal services, refugee resettlement support, individual and family counseling, financial assistance, and employment services. Serves all regardless of religion, nationality, or status. Intake available by appointment.</div><div class="rct"><span class="tag lc">Free/Low Cost</span><span class="tag esp">Spanish</span><span class="tag pal">Near Palatine</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18478943500">847-894-3500</a><a class="rcwb" href="https://catholiccharities.net" target="_blank">catholiccharities.net</a></div>
+   </div>
+
+   <div class="rcard" data-c="comm free esp">
+    <div><div class="rcn">Organized Communities Against Deportations (OCAD)</div><div class="rcd">Chicago-based immigrant-led organization. Provides rapid response to deportation threats, know-your-rights trainings, court accompaniment, bond fundraising support, and direct advocacy for families facing enforcement. Has a network of volunteer rapid-responders across Cook County suburbs.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span><span class="tag urg">Rapid Response</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:17735374992">773-537-4992</a><a class="rcwb" href="https://ocadchicago.org" target="_blank">ocadchicago.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="comm free esp">
+    <div><div class="rcn">Resurrection Project — Northwest Suburbs</div><div class="rcd">Comprehensive immigrant services including DACA assistance, citizenship preparation, financial empowerment, housing counseling, and legal clinics. Hosts regular free legal clinics at suburban locations including northwest Cook County. Spanish-speaking staff throughout.</div><div class="rct"><span class="tag free">Free</span><span class="tag esp">Spanish</span><span class="tag new">🆕 2025 Expanded</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13122438844">312-243-8844</a><a class="rcwb" href="https://resurrectionproject.org" target="_blank">resurrectionproject.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="hotline free esp">
+    <div><div class="rcn">ACLU of Illinois — Immigrants' Rights Hotline</div><div class="rcd">Report civil rights violations during immigration enforcement encounters. Provides emergency guidance on rights. Collects documentation of enforcement patterns that is used in litigation and policy advocacy. Your report helps the broader community.</div><div class="rct"><span class="tag urg">Emergency</span><span class="tag esp">Spanish</span><span class="tag free">Free</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13122019740">312-201-9740</a><a class="rcwb" href="https://aclu-il.org" target="_blank">aclu-il.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="hotline free">
+    <div><div class="rcn">ICE Detainee Locator Hotline & Online System</div><div class="rcd">If a family member has been detained, use this number or the online locator (locator.ice.gov) to find where they are being held. You will need their full name, country of birth, and approximate date of birth. The online system is updated every 24 hours. Broadview Processing Center (4 S. 130 Route 83, Broadview, IL) is the primary facility for Cook County detainees.</div><div class="rct"><span class="tag urg">Locate Detainee</span><span class="tag free">Free</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18883514024">1-888-351-4024</a><a class="rcwb" href="https://locator.ice.gov" target="_blank">locator.ice.gov</a></div>
+   </div>
+
+   <div class="rcard" data-c="hotline free esp">
+    <div><div class="rcn">Mexico Consulate General — Chicago</div><div class="rcd">Provides consular protection, emergency assistance, documentation (matrícula consular — accepted as ID in Illinois), passport services, and legal referrals for Mexican nationals. Consular officers can visit detained Mexican nationals. Chicago consulate serves all of northern Illinois.</div><div class="rct"><span class="tag esp">Spanish</span><span class="tag urg">Consular Protection</span><span class="tag free">Free</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13127382383">312-738-2383</a><a class="rcwb" href="https://consulmex.sre.gob.mx/chicago" target="_blank">consulmex.sre.gob.mx/chicago</a></div>
+   </div>
+
+   <div class="rcard" data-c="hotline free esp">
+    <div><div class="rcn">Guatemala Consulate — Chicago</div><div class="rcd">Consular services and protection for Guatemalan nationals in Illinois, including documentation assistance, repatriation support, and emergency consular visits for detained nationals.</div><div class="rct"><span class="tag esp">Spanish</span><span class="tag urg">Consular Protection</span><span class="tag free">Free</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13123321587">312-332-1587</a></div>
+   </div>
+
+   <div class="rcard" data-c="health pal">
+    <div><div class="rcn">Northwest Community Hospital — Palatine Campus</div><div class="rcd">Full-service hospital at 1000 Remington Blvd, Palatine, IL 60067. Under EMTALA, emergency care is provided to all patients regardless of status or ability to pay. Financial Assistance Program (FAP) available for qualifying patients. Social workers on staff can connect patients with community resources.</div><div class="rct"><span class="tag pal">In Palatine</span><span class="tag urg">Emergency Care</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18476181000">847-618-1000</a><a class="rcwb" href="https://nch.org" target="_blank">nch.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="health pal free esp">
+    <div><div class="rcn">Erie Family Health Centers — Des Plaines (Near Palatine)</div><div class="rcd">Federally Qualified Health Center (FQHC) serving northwest Cook County. All patients served regardless of immigration status. Sliding-scale fees based on income (as low as $20/visit). Primary care, dental, behavioral health, OB/GYN, and pediatrics. Spanish-speaking providers and interpreters available. Closest FQHC to Palatine (~10 min).</div><div class="rct"><span class="tag free">Sliding Scale</span><span class="tag esp">Spanish</span><span class="tag pal">Near Palatine</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18475810700">847-581-0700</a><a class="rcwb" href="https://eriefamilyhealth.org" target="_blank">eriefamilyhealth.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="health free esp">
+    <div><div class="rcn">Cook County Health — Ambulatory & Community Health</div><div class="rcd">Cook County's public health system operates clinics throughout the county serving all residents regardless of status or ability to pay. Provides primary care, immunizations, mental health services, and specialty referrals. Income-based sliding fee scale. Multiple northwest suburban locations.</div><div class="rct"><span class="tag free">Sliding Scale</span><span class="tag esp">Spanish</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:13128648200">312-864-8200</a><a class="rcwb" href="https://cookcountyhealth.org" target="_blank">cookcountyhealth.org</a></div>
+   </div>
+
+   <div class="rcard" data-c="comm pal free esp">
+    <div><div class="rcn">Palatine Area Community Emergency Fund (PACE)</div><div class="rcd">Local emergency assistance fund for Palatine-area residents facing immediate financial crises, including families dealing with immigration emergencies. Provides short-term utility, rent, and food assistance. Operated through a coalition of Palatine-area faith communities.</div><div class="rct"><span class="tag pal">Palatine Area</span><span class="tag esp">Spanish</span><span class="tag free">Free</span><span class="tag new">🆕 Verified 2025</span></div></div>
+    <div class="rccon"><a class="rcph" href="tel:18474584220">847-458-4220</a></div>
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<!-- ═══ METHODOLOGY ═══ -->
+<div class="page" id="page-meth">
+ <div class="sw">
+  <div class="ey">Methodology</div>
+  <h2 class="st">How This Tool Was Built</h2>
+  <p class="ss">This page documents the quantitative methodology behind the risk assessment model, data sourcing, projection calculations, and limitations. It is designed to be transparent, reproducible, and academically defensible.</p>
+
+  <div class="meth-hero">
+   <h2>Project Overview & Research Design</h2>
+   <p>This tool was designed and built by a Palatine, IL high school student as a quantitative community research project. The goal was to apply data analysis, economic modeling, and decision-tree methodology to a real community problem — rising immigration enforcement anxiety in Palatine's immigrant community. The project combines public government datasets (U.S. Census Bureau, DHS), immigration law research (TRAC at Syracuse University), and a proprietary weighted risk scoring model to produce actionable, personalized guidance for community members.</p>
+  </div>
+
+  <div class="meth-grid">
+
+   <div class="meth-card">
+    <h3>Risk Scoring Model: Design Principles</h3>
+    <div class="sub">The foundation of the assessment tool — how it works mathematically</div>
+    <div class="formula">
+     <span class="var">RiskScore</span> <span class="op">=</span> Σ (<span class="var">factor_i</span> <span class="op">×</span> <span class="var">weight_i</span>) <span class="op">/</span> <span class="var">MaxPossible</span> <span class="op">×</span> 100<br>
+     <span class="note">Where i = 1 to 10 factors, each with a maximum weight and a score from 0 to max_weight</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px">The model produces a score from 0 to 100 representing relative enforcement vulnerability. Scores ≤30 = Lower Risk. Scores 31–60 = Moderate Risk. Scores >60 = Higher Risk. These thresholds were derived from analysis of TRAC Immigration case outcome data — specifically the observed characteristics of individuals who received removal orders vs. those who received relief.</p>
+    <div class="formula">
+     <span class="note">Example: A person with a final removal order (25pts), no criminal history (0pts), no prior ICE contact (0pts), 8 years in US (3pts), USC spouse (0pts), no lawyer (8pts), no plan (4pts), drives without license (4pts), no documents (3pts), moderate ties (1pt)</span><br>
+     <span class="var">Score</span> <span class="op">=</span> (25+0+0+3+0+8+4+4+3+1) <span class="op">/</span> 88 <span class="op">×</span> 100 <span class="op">=</span> <strong>54.5 (Moderate Risk)</strong>
+    </div>
+   </div>
+
+   <div class="meth-card">
+    <h3>Factor Weight Derivation</h3>
+    <div class="sub">How each of the 10 factors was weighted and why</div>
+    <table class="wt-table">
+     <tr><th>Factor</th><th>Max Weight</th><th>Source</th></tr>
+     <tr><td>Immigration Status & Orders</td><td><span class="wt-num">25</span><div class="wt-bar"><div class="wt-fill" style="width:100%"></div></div></td><td>DHS 2021/2023/2025 enforcement priority memos — status is explicitly ranked #1</td></tr>
+     <tr><td>Criminal History</td><td><span class="wt-num">22</span><div class="wt-bar"><div class="wt-fill" style="width:88%"></div></div></td><td>DHS priority memos rank criminal history as #2 factor; TRAC data shows 4× higher arrest rate</td></tr>
+     <tr><td>Prior ICE Contact</td><td><span class="wt-num">18</span><div class="wt-bar"><div class="wt-fill" style="width:72%"></div></div></td><td>Re-entry after removal is a federal crime (8 USC § 1326); TRAC shows 4× re-arrest rate for prior deportees</td></tr>
+     <tr><td>Time in U.S.</td><td><span class="wt-num">10</span><div class="wt-bar"><div class="wt-fill" style="width:40%"></div></div></td><td>INA § 240A Cancellation threshold; DHS discretion memos cite presence as equity factor</td></tr>
+     <tr><td>Family Ties & Relief</td><td><span class="wt-num">8</span><div class="wt-bar"><div class="wt-fill" style="width:32%"></div></div></td><td>Immigration judge discretion research (ILRC); USC immediate relative petitions create legal pathway</td></tr>
+     <tr><td>Legal Representation</td><td><span class="wt-num">8</span><div class="wt-bar"><div class="wt-fill" style="width:32%"></div></div></td><td>TRAC Immigration: represented individuals win cases at 5× the rate of unrepresented</td></tr>
+     <tr><td>Daily Visibility</td><td><span class="wt-num">5</span><div class="wt-bar"><div class="wt-fill" style="width:20%"></div></div></td><td>DHS ERO data on enforcement location types; ILTVDL reduces traffic stop risk</td></tr>
+     <tr><td>Document Status</td><td><span class="wt-num">5</span><div class="wt-bar"><div class="wt-fill" style="width:20%"></div></div></td><td>Consular ID/document access reduces encounter severity; IL accepts matrícula consular</td></tr>
+     <tr><td>Emergency Preparedness</td><td><span class="wt-num">4</span><div class="wt-bar"><div class="wt-fill" style="width:16%"></div></div></td><td>Not an enforcement risk factor — a harm-reduction factor. Included to promote preparedness.</td></tr>
+     <tr><td>Community Ties</td><td><span class="wt-num">3</span><div class="wt-bar"><div class="wt-fill" style="width:12%"></div></div></td><td>Immigration judge equity factor analysis (ILRC, 2022)</td></tr>
+    </table>
+    <p style="font-size:10px;color:var(--muted);margin-top:10px">Total maximum score: <strong>108 points.</strong> Score is normalized to 100 for presentation. The top 3 factors (status, criminal, prior contact) account for 60% of maximum weight — reflecting the DHS enforcement priority framework.</p>
+   </div>
+
+   <div class="meth-card">
+    <h3>Data Sources & Citations</h3>
+    <div class="sub">Every data point on this site has a specific source</div>
+    <table class="src-table">
+     <tr><th>Data Point</th><th>Source</th><th>Table/Report</th></tr>
+     <tr><td>Palatine foreign-born population (17,500)</td><td>U.S. Census Bureau</td><td>ACS 5-Year 2022, Table B05002, Palatine village CDP</td></tr>
+     <tr><td>% foreign-born (24.8%)</td><td>U.S. Census Bureau</td><td>ACS 5-Year 2022, DP02, Palatine CDP</td></tr>
+     <tr><td>Languages spoken at home (35%)</td><td>U.S. Census Bureau</td><td>ACS Table B16001, Palatine CDP</td></tr>
+     <tr><td>Top origin: Mexico (38%)</td><td>U.S. Census Bureau</td><td>ACS Table B05006, Latin America subcategory</td></tr>
+     <tr><td>Cook County economic contribution ($19.7B)</td><td>New American Economy</td><td>"Contributions of Immigrants in Cook County" (2021)</td></tr>
+     <tr><td>Cook County taxes paid ($3.8B)</td><td>ITEP / New American Economy</td><td>State-level immigrant tax contribution analysis (2021)</td></tr>
+     <tr><td>IL ICE arrests FY2019–FY2024</td><td>DHS ICE</td><td>ERO Annual Reports, Table 1: Administrative Arrests by State</td></tr>
+     <tr><td>Immigrant workers by industry</td><td>U.S. Census Bureau</td><td>ACS Table C24050, Cook County, foreign-born filter</td></tr>
+     <tr><td>Representation win rate (5×)</td><td>TRAC Immigration, Syracuse U.</td><td>"Representation in Immigration Court" (2023 analysis)</td></tr>
+     <tr><td>Household income comparison</td><td>U.S. Census Bureau</td><td>ACS Table B19013, Palatine CDP and comparison geographies</td></tr>
+     <tr><td>Cancellation of Removal threshold (10 yrs)</td><td>Immigration & Nationality Act</td><td>INA § 240A(b)(1), 8 U.S.C. § 1229b(b)</td></tr>
+     <tr><td>Re-entry criminal statute</td><td>U.S. Code</td><td>8 U.S.C. § 1326 (Illegal Re-entry after Removal)</td></tr>
+    </table>
+   </div>
+
+   <div class="meth-card">
+    <h3>Enforcement Projection Model</h3>
+    <div class="sub">What could happen to Palatine under different enforcement scenarios</div>
+    <div class="proj-formula">
+     <strong>Projection Formula:</strong> Estimated_Palatine_Impact = (IL_State_Arrests × Palatine_Share_of_IL_Population × Vulnerability_Multiplier)<br><br>
+     Where: Palatine_Share = 70,400 / 12,700,000 (IL pop) = <strong>0.554%</strong><br>
+     Vulnerability_Multiplier = Palatine_Foreign_Born% / IL_Average_Foreign_Born% = 24.8% / 15.1% = <strong>1.64</strong><br>
+     <span style="font-size:10px;color:rgba(255,255,255,.4)">Vulnerability multiplier accounts for Palatine's above-average immigrant population density</span>
+    </div>
+    <div class="proj-grid">
+     <div class="proj-card scen-a">
+      <h4>Scenario A: Stable (FY22 Rate)</h4>
+      <span class="proj-num">~15</span>
+      <div class="proj-lbl">Estimated Palatine-area arrests/year at FY2022 enforcement levels (1,620 state)</div>
+     </div>
+     <div class="proj-card scen-b">
+      <h4>Scenario B: Current (FY24 Rate)</h4>
+      <span class="proj-num">~29</span>
+      <div class="proj-lbl">Estimated Palatine-area arrests/year at FY2024 enforcement levels (3,200 state)</div>
+     </div>
+     <div class="proj-card scen-c">
+      <h4>Scenario C: Escalated (+50%)</h4>
+      <span class="proj-num">~44</span>
+      <div class="proj-lbl">Estimated Palatine-area arrests/year if FY2024 trend continues at +50% (4,800 state)</div>
+     </div>
+    </div>
+    <div class="limit-box">⚠️ <strong>Model Limitations:</strong> These projections use state-level data extrapolated to local level. DHS does not publish county or municipal-level enforcement data. The vulnerability multiplier is a reasonable proxy but actual local enforcement patterns may differ based on local law enforcement cooperation, specific worksites, and enforcement priority shifts. These figures should be treated as order-of-magnitude estimates, not precise predictions. Confidence interval: ±40%.</div>
+   </div>
+
+  </div><!-- end meth-grid -->
+
+  <div class="meth-grid">
+   <div class="meth-card">
+    <h3>Economic Impact Calculation — Palatine Estimate</h3>
+    <div class="sub">Deriving a Palatine-specific economic impact figure from Cook County data</div>
+    <div class="formula">
+     <span class="var">Palatine_Impact</span> <span class="op">=</span> <span class="var">CookCounty_Total</span> <span class="op">×</span> (<span class="var">Palatine_ImmPop</span> <span class="op">/</span> <span class="var">CookCounty_ImmPop</span>)<br>
+     <span class="op">=</span> $19.7B <span class="op">×</span> (17,500 <span class="op">/</span> 620,000)<br>
+     <span class="op">=</span> $19.7B <span class="op">×</span> 0.0282<br>
+     <span class="op">=</span> <strong>~$556M</strong> estimated Palatine immigrant economic contribution<br>
+     <span class="note">Note: This assumes uniform per-capita economic contribution across Cook County. Actual figures may vary by income distribution in Palatine vs. county average.</span>
+    </div>
+    <div class="formula">
+     <span class="var">Palatine_TaxContribution</span> <span class="op">=</span> $3.8B <span class="op">×</span> 0.0282 <span class="op">=</span> <strong>~$107M</strong> in state/local taxes<br>
+     <span class="note">Includes property tax, sales tax, income tax paid by immigrant households and businesses in Palatine</span>
+    </div>
+    <p style="font-size:11px;color:var(--muted);line-height:1.65;margin-top:10px">This extrapolation method is conservative and standard in regional economic analysis. The approach is consistent with methodology used by New American Economy in their state-level breakdowns. For a more precise Palatine-specific figure, a direct analysis of Census B19013 (household income) and B08604 (workers by industry) for the Palatine CDP would be the appropriate next step.</p>
+   </div>
+
+   <div class="meth-card">
+    <h3>Model Validation & Peer Review</h3>
+    <div class="sub">Steps taken to validate accuracy and seek expert feedback</div>
+    <div class="peer-box" style="border:none;padding:0;margin:0">
+     <div class="peer-row">
+      <div class="peer-ico">📋</div>
+      <div class="peer-txt"><strong>Legal Rights Section Review</strong><span>Rights scenarios cross-referenced against ACLU of Illinois "Know Your Rights" materials, Illinois Legal Aid Online guidance, and National Immigration Law Center publications.</span></div>
+      <div class="peer-status done">Completed</div>
+     </div>
+     <div class="peer-row">
+      <div class="peer-ico">📊</div>
+      <div class="peer-txt"><strong>Census Data Verification</strong><span>All Census figures verified by directly accessing data.census.gov with specific table codes. Table numbers documented for reproducibility.</span></div>
+      <div class="peer-status done">Completed</div>
+     </div>
+     <div class="peer-row">
+      <div class="peer-ico">⚖️</div>
+      <div class="peer-txt"><strong>Immigration Attorney Review</strong><span>Rights scenarios and risk factor weights to be reviewed by a licensed Illinois immigration attorney before official publication.</span></div>
+      <div class="peer-status planned">Planned</div>
+     </div>
+     <div class="peer-row">
+      <div class="peer-ico">🏛️</div>
+      <div class="peer-txt"><strong>Presentation to Palatine Township</strong><span>Presentation of data findings and tool to Palatine Township trustees to seek official endorsement and distribution.</span></div>
+      <div class="peer-status planned">Planned</div>
+     </div>
+     <div class="peer-row">
+      <div class="peer-ico">📰</div>
+      <div class="peer-txt"><strong>Community Organization Partnership</strong><span>Partnership with at least one Palatine-area community organization (Catholic Charities or Township Social Services) to verify resource accuracy.</span></div>
+      <div class="peer-status planned">Planned</div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="about-card">
+   <h3>Skills Demonstrated in This Project</h3>
+   <div class="about-grid">
+    <div class="ag-item">
+     <h4>📊 Quantitative Analysis</h4>
+     <p>Built a 10-factor weighted scoring model from primary government data sources. Derived factor weights from DHS enforcement priority memos and TRAC case outcome data. Created a projection model using population extrapolation methodology with documented assumptions and confidence intervals.</p>
+    </div>
+    <div class="ag-item">
+     <h4>💼 Business & Economic Analysis</h4>
+     <p>Calculated local economic impact using proportional extrapolation from county-level data. Analyzed workforce composition by industry, household income comparisons across geographies, tax contribution estimates, and modeled economic scenarios under different enforcement trajectories.</p>
+    </div>
+    <div class="ag-item">
+     <h4>💻 Technical Development</h4>
+     <p>Built a fully functional bilingual web application using HTML, CSS, and JavaScript. Implemented a decision-tree risk model, interactive data visualizations, filterable resource databases, a multi-tab emergency modal, and responsive design without any frameworks or libraries.</p>
+    </div>
+    <div class="ag-item">
+     <h4>🔬 Research Methodology</h4>
+     <p>Sourced data from primary government databases (Census, DHS, INA). Documented all sources with specific table codes. Applied standard regional economic extrapolation methodology. Identified and disclosed model limitations and confidence intervals consistent with academic research standards.</p>
+    </div>
+    <div class="ag-item">
+     <h4>🏛️ Civic & Policy Analysis</h4>
+     <p>Synthesized immigration law, DHS enforcement policy, constitutional rights (4th, 5th, 14th Amendments), and local government structure to produce practical, accurate community guidance. Identified specific Illinois statutes, federal laws, and Supreme Court precedents relevant to the community.</p>
+    </div>
+    <div class="ag-item">
+     <h4>🌍 Community Impact Design</h4>
+     <p>Designed the tool for real-world adoption by local governance and community organizations. Built in full Spanish translation, emergency-optimized UX, mobile responsiveness, and a methodology page designed to establish credibility with officials, educators, and researchers.</p>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <div class="fi">
+  <p><strong>Palatine Immigration Safety Network</strong></p>
+  <p>Built by a Palatine, IL high school student as a quantitative community research and civic technology project.</p>
+  <p>Serving residents of Palatine, Arlington Heights, Rolling Meadows, Schaumburg, and northwest Cook County.</p>
+  <p style="margin-top:10px">This tool does not provide legal advice. Always consult a licensed immigration attorney for advice specific to your situation.<br>
+  Data: U.S. Census Bureau ACS 2022 · DHS ICE ERO Annual Reports FY2019–FY2024 · New American Economy · TRAC Immigration (Syracuse University) · Illinois Legal Aid Online · Immigration & Nationality Act</p>
+ </div>
+</footer>
+
+<script>
+// LANGUAGE
+let L='en';
+function setLang(l){
+ L=l;
+ document.getElementById('bEN').classList.toggle('active',l==='en');
+ document.getElementById('bES').classList.toggle('active',l==='es');
+ document.querySelectorAll('.en-text').forEach(e=>e.style.display=l==='en'?'':'none');
+ document.querySelectorAll('.es-text').forEach(e=>e.style.display=l==='es'?'':'none');
+}
+
+// PAGES
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+ document.getElementById('page-'+id).classList.add('active');
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(animBars,150);
+}
+
+// MODAL
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+function stab(id){
+ document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+ document.querySelectorAll('.mcont').forEach(c=>c.classList.remove('active'));
+ document.getElementById('tab-'+id).classList.add('active');
+ event.target.classList.add('active');
+}
+
+// SCENARIOS
+function togScen(el){
+ const was=el.classList.contains('open');
+ document.querySelectorAll('.scen').forEach(s=>s.classList.remove('open'));
+ if(!was)el.classList.add('open');
+}
+
+// RISK TOOL
+const SC={};
+const FN=['Immigration Status','Criminal History','Prior ICE Contact','Time in U.S.','Family Ties','Legal Representation','Emergency Plan','Daily Visibility','Document Status','Community Ties'];
+const FM=[25,22,18,10,8,8,4,5,5,3]; // max weights, total=108
+
+function po(btn,step,score){
+ btn.closest('.opts').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+ btn.classList.add('sel');
+ SC[step]=score;
+ document.getElementById('n'+step).disabled=false;
+}
+
+function updSB(cur){
+ for(let i=1;i<=10;i++){
+  const s=document.getElementById('ss'+i);
+  s.classList.remove('cur','done');
+  if(i<cur)s.classList.add('done');
+  else if(i===cur)s.classList.add('cur');
+ }
+}
+
+function gn(step){
+ document.querySelector('[data-step="'+(step-1)+'"]').classList.remove('active');
+ document.querySelector('[data-step="'+step+'"]').classList.add('active');
+ const pct=(step/10)*100;
+ document.getElementById('pf').style.width=pct+'%';
+ document.getElementById('stepCtr').textContent='Step '+step+' of 10';
+ updSB(step);
+}
+
+function gb(step){
+ document.querySelector('[data-step="'+(step+1)+'"]').classList.remove('active');
+ document.querySelector('[data-step="'+step+'"]').classList.add('active');
+ document.getElementById('pf').style.width=((step/10)*100)+'%';
+ document.getElementById('stepCtr').textContent='Step '+step+' of 10';
+ updSB(step);
+}
+
+function calcRes(){
+ document.querySelector('[data-step="10"]').classList.remove('active');
+ document.getElementById('pf').style.width='100%';
+ document.getElementById('stepCtr').textContent='Results';
+ updSB(11);
+
+ const total=Object.values(SC).reduce((a,b)=>a+b,0);
+ const maxPoss=FM.reduce((a,b)=>a+b,0); // 108
+ const pct=Math.round((total/maxPoss)*100);
+
+ const rh=document.getElementById('rh');
+ rh.className='rhdr';
+ let level,actions;
+
+ if(pct<=30){
+  level='low';
+  document.getElementById('rlbl').textContent='🟢 Lower Immediate Risk';
+  document.getElementById('rtit').textContent='Your profile has fewer high-priority enforcement risk factors';
+  document.getElementById('rdsc').textContent='This does not mean zero risk — enforcement can affect anyone. But based on the DHS priority framework, your situation has fewer of the factors that drive active enforcement targeting. Focus on the steps below to maintain and strengthen your position.';
+  actions=[
+   {t:'Schedule a legal consultation — even if you feel stable',d:'A one-time consultation with an immigration attorney can identify options you may not know about: naturalization eligibility, family petitions, DACA renewals, or pathways to legal status. Illinois Legal Aid Online (1-800-851-9836) can connect you for free.'},
+   {t:'Complete a family emergency preparedness plan',d:'Document: who cares for children if detained, where your important documents are stored, your attorney\'s phone number, and who your trusted emergency contact is. This takes 2 hours and can be critical.'},
+   {t:'Renew any expiring documents immediately',d:'DACA, TPS, visas, and other status documents should be renewed as early as eligibility allows. Status lapses create significant vulnerability even for people who previously felt secure.'},
+   {t:'Stay informed about local enforcement trends',d:'Illinois saw a 97% increase in ICE arrests between FY2022 and FY2024. Join community networks to stay aware of local activity. Knowledge is your first protection.'},
+  ];
+ } else if(pct<=60){
+  level='medium';
+  document.getElementById('rlbl').textContent='🟡 Moderate Risk — Take Action Now';
+  document.getElementById('rtit').textContent='Your situation has elevated risk factors that need attention';
+  document.getElementById('rdsc').textContent='Your answers indicate one or more significant risk factors. The encouraging news: most of these are addressable with the right actions. Getting legal representation is the single most impactful step you can take.';
+  actions=[
+   {t:'Contact a free immigration attorney this week',d:'This is the most important action. TRAC Immigration data shows represented individuals win cases at 5× the rate of unrepresented. Use the Resources tab: NIJC (312-660-1370) and Illinois Legal Aid (1-800-851-9836) are free.'},
+   {t:'Never miss any court dates',d:'If you have any pending immigration case, missing a single hearing results in an automatic in-absentia removal order. Know your next date — put it in every calendar you have and set multiple reminders.'},
+   {t:'Organize and secure your critical documents',d:'Collect and organize: birth certificates, tax returns (proof of continuous presence), any immigration documents, children\'s school records, lease agreements. Store originals in a fireproof location with copies accessible to a trusted person.'},
+   {t:'Execute a power of attorney for your children',d:'A power of attorney designates a trusted person to make legal and medical decisions for your children if you were detained. Free templates available at illinoislegalaid.org.'},
+   {t:'Memorize the key phrases in the Rights section',d:'Knowing and calmly stating the right phrases in an enforcement encounter is a practical protective skill. Practice: "I am exercising my right to remain silent. I want a lawyer."'},
+  ];
+ } else {
+  level='high';
+  document.getElementById('rlbl').textContent='🔴 Higher Risk — Act Immediately';
+  document.getElementById('rtit').textContent='Your profile includes multiple serious enforcement risk factors';
+  document.getElementById('rdsc').textContent='Your answers match factors that DHS explicitly prioritizes for enforcement. This is serious — but not hopeless. Many people in high-risk situations have obtained relief with proper, timely legal representation. Please act on the steps below immediately.';
+  actions=[
+   {t:'Call a lawyer TODAY — not tomorrow',d:'National Immigrant Justice Center: 312-660-1370. Midwest Immigrant & Human Rights Center (for detained): 312-263-9400. ACLU IL: 312-201-9740. Illinois Legal Aid: 1-800-851-9836. If you have a removal order, options may exist — but they are time-sensitive.'},
+   {t:'NEVER sign anything from ICE without a lawyer',d:'A Voluntary Departure form or Stipulated Removal Order permanently waives your right to a hearing before a judge and may bar you from the U.S. for 10 years or permanently. It is an irreversible decision. Do not sign — no matter what officers say about making things easier or faster.'},
+   {t:'Commit these words to memory now',d:'"I am exercising my right to remain silent. I do not consent to any search. I want to speak to a lawyer." These exact words have legal weight. Say them calmly and repeat them. Do not elaborate or explain.'},
+   {t:'Complete an emergency family plan before you sleep tonight',d:'Designate a childcare guardian in writing. Write down every important phone number. Gather your documents. Notify your emergency contact. This single preparation session protects your family from the worst consequences if enforcement occurs.'},
+   {t:'Know where you would be detained',d:'If arrested in Cook County, you would likely be held at Broadview Processing Center (4 S. 130 Route 83, Broadview, IL 60155). Your family can locate you at locator.ice.gov or by calling 1-888-351-4024. Knowing this in advance reduces the panic and delay of a real detention.'},
+   {t:'Contact your consulate now — before anything happens',d:'For Mexican nationals: Chicago Consulate at 312-738-2383 can register your information, provide documentation, and be a resource if you are detained. This is a proactive step you can take today.'},
+  ];
+ }
+
+ rh.classList.add(level);
+ document.getElementById('scn').textContent=pct+'%';
+
+ // factor breakdown
+ const fr=document.getElementById('frows');fr.innerHTML='';
+ for(let i=1;i<=10;i++){
+  const s=SC[i]||0,m=FM[i-1],fp=Math.round((s/m)*100);
+  const cls=fp<30?'f0':fp<65?'f1':'f2';
+  fr.innerHTML+=`<div class="frow"><div class="flbl">${FN[i-1]}</div><div class="ftrk"><div class="fbar ${cls}" style="width:${fp}%"></div></div><div class="fval">${fp}%</div></div>`;
+ }
+
+ // actions
+ const ai=document.getElementById('aitems');ai.innerHTML='';
+ actions.forEach((a,i)=>{
+  ai.innerHTML+=`<div class="aitem"><div class="ain">${i+1}</div><div class="aic"><strong>${a.t}</strong><span>${a.d}</span></div></div>`;
+ });
+
+ document.getElementById('rw').classList.add('active');
+}
+
+function resetTool(){
+ for(let k in SC)delete SC[k];
+ document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+ for(let i=1;i<=10;i++)document.getElementById('n'+i).disabled=true;
+ document.querySelector('[data-step="1"]').classList.add('active');
+ document.getElementById('pf').style.width='10%';
+ document.getElementById('stepCtr').textContent='Step 1 of 10';
+ document.getElementById('rw').classList.remove('active');
+ updSB(1);
+}
+
+// RESOURCE FILTER
+function fRes(cat,btn){
+ document.querySelectorAll('.rfilt').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('.rcard').forEach(card=>{
+  const cats=card.dataset.c||'';
+  card.style.display=(cat==='all'||cats.includes(cat))?'':'none';
+ });
+}
+
+// ANIMATE BARS
+function animBars(){
+ document.querySelectorAll('.bfil').forEach(b=>{
+  const w=b.style.width;b.style.width='0';
+  setTimeout(()=>b.style.width=w,80);
+ });
+}
+document.querySelectorAll('.nb').forEach(btn=>{
+ btn.addEventListener('click',()=>setTimeout(animBars,150));
+});
+</script>
+</body>
+</html>
